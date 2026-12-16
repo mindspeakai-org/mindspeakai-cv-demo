@@ -116,6 +116,18 @@ On an Apple M4: 28 ms a frame and about 470 MB of memory. The aim is 15 frames a
 
 *Done when a phone can record and recognise, and the chosen hardware runs fast enough by itself.*
 
+### Phase 6: Record over the internet
+Invited people record themselves; only the owner sees everyone's clips, trains and uses Live.
+
+- [x] One-time invite links, with consent, and no access to anyone else's data
+- [x] Limits on uploads, clips, video length and disk use
+- [x] Docker setup for the server (not yet built or run)
+- [ ] Check the consent wording and decide how long recordings are kept
+- [ ] Deploy: dashboard on Vercel, API on a server, both under one domain
+- [ ] Measure Live and clip processing on that server
+
+*Done when someone elsewhere can record usable clips from their own phone.*
+
 ## Recording rules
 
 - 25 reps per person per activity over **2-3 sessions**, with different clothes, lighting and angles.
@@ -129,6 +141,7 @@ On an Apple M4: 28 ms a frame and about 470 MB of memory. The aim is 15 frames a
 - **Combing vs touching hair:** landmarks can't see the comb; may need an object or image signal.
 - **Hidden hands:** hands go behind the head when combing, so camera placement matters.
 - **Privacy:** faces and movement patterns can be biometric data. Local processing, consent and
-  real deletion from day one.
+  real deletion from day one. Phase 6 gives up local processing for invited contributors, so they
+  must be told and agree first.
 - **Licences:** check before shipping. InsightFace pretrained models are non-commercial;
   Ultralytics YOLO is AGPL unless licensed.
