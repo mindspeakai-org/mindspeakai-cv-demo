@@ -72,7 +72,17 @@ On public clips of strangers it recognised 10 of 42 hair brushing clips and misr
 background clips; see `pipeline/README.md`. Filming from the front matters most.
 
 ### Phase 3: Identity and style
-Face enrolment, and 3 people doing the same activities.
+- [x] Enrol faces and recognise people live, keeping the name while their face is hidden
+- [x] Learn each person's style per activity from movement alone, without using their build
+- [x] Show who it is and whose style it looks like, separately
+- [ ] Record 3 people doing the same activities over 2 sessions each
+- [ ] Style names the right person on a session the model never saw
+
+On public data (8 people, 27 actions, one session each) movement named the right person 80% of
+the time and the wrong one 4%. That is encouraging, but not a test across days. Someone who isn't
+enrolled was matched to somebody's style 42% of the time, so phase 4 must not treat a style match
+alone as copying; see `pipeline/README.md`.
+
 *Done when style identifies the person with the face ignored.*
 
 This is the real test of the idea: if motion alone can't separate people, mimic detection
