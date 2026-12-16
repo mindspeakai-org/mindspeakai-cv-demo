@@ -47,13 +47,16 @@ nothing about the API or database, so it can move to the hardware later.
 ## Phases
 
 ### Phase 1: Record and extract
-- [ ] Add people (consent required) and activities
-- [ ] Record N reps with a countdown
-- [ ] Extract pose and hand landmarks, flag bad takes
-- [ ] Replay clips with a skeleton overlay
-- [ ] Delete a person and all their data
+- [x] Add people (consent required) and activities
+- [x] Record N reps with a countdown
+- [x] Extract pose and hand landmarks, flag bad takes
+- [x] Replay clips with a skeleton overlay
+- [x] Delete a person and all their data
 
-*Done when real clips replay with clean landmarks.*
+- [ ] Record real people combing and check that the landmarks hold up
+
+*Done when real clips replay with clean landmarks.* Built and tested with a sample photo as the
+camera; the last item needs real people.
 
 ### Phase 2: Activity recognition
 Combing, brushing teeth, plus "nothing" and lookalike clips. Landmark normalization, training,
