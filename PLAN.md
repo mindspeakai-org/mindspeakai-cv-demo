@@ -89,7 +89,17 @@ This is the real test of the idea: if motion alone can't separate people, mimic 
 won't work. Get here quickly.
 
 ### Phase 4: Mimic detection
-People deliberately copy each other. *Done when copies trigger it and normal behaviour doesn't.*
+- [x] Say when a recognised person moves like someone else and unlike themselves, and what changed
+- [x] Record deliberate copies, used only to test how well copying is noticed
+- [x] Report copies noticed and false accusations after training
+- [ ] Record people deliberately copying each other
+- [ ] Copies trigger it and normal behaviour doesn't, on our own people
+
+On public data, natural movement was never called copying (0 of 630 clips), and 45% of perfect
+copies were noticed with 3 people and 3 recordings each. No data of real imitation has been tested
+yet, and real copies are imperfect; see `pipeline/README.md`.
+
+*Done when copies trigger it and normal behaviour doesn't.*
 
 ### Phase 5: Later
 Mobile app, then an on-device version for the hardware.
