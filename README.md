@@ -1,55 +1,155 @@
 # Activity and style recognition demo
 
-See [PLAN.md](PLAN.md) for the plan and progress.
+Can a computer tell not just **what** you are doing, but **how you in particular** do it?
+
+People comb their hair or brush their teeth in their own way: which hand they use, how fast, how
+long each stroke is. This project records short clips of people doing everyday activities, learns
+from them, and then watches a camera to answer, live:
+
+| Question | Example answer | How |
+|---|---|---|
+| **Who** is there? | Sam | Their face |
+| **What** are they doing? | Combing | How their body and hands move |
+| **Whose style** is it? | Looks like Alex's | Movement only, never their face, clothes or the room |
+
+Put together, they show when someone is imitating someone else: *the face says Sam, but the combing
+looks like Alex's.* "Not sure" is always an allowed answer, because a wrong claim is worse than none.
+
+The long-term goal is a small device at home that does this by itself, with no server.
+
+## How it works
+
+```mermaid
+flowchart LR
+  camera[Camera] --> points[Body, hand and face points]
+  points --> movement[Movement over 2 seconds]
+  movement --> what[What: activity]
+  movement --> style[Whose style]
+  points --> who[Who: face]
+  what --> answer[Live answer]
+  style --> answer
+  who --> answer
+```
+
+1. **Record** each person doing an activity many times, in short clips.
+2. **Check** each clip: pretrained models find the body and hands, and bad takes are flagged.
+3. **Train** small classifiers on the movement in the good clips. This takes no GPU.
+4. **Recognise** live from a camera.
+
+## How far along is it?
+
+Everything above is built. What's missing is proof on our own recordings. So far it has only been
+measured on public datasets:
+
+| Test | Result |
+|---|---|
+| Hair brushing by strangers, in film and web video | 10 of 42 clips recognised, 2 of 120 others mistaken for it |
+| Naming the person from movement alone, 8 people | 80% right, 4% wrong, the rest "not sure" |
+| Natural movement wrongly called copying, 3 people | 0 of 630 clips |
+| Perfect copies noticed, 3 people | 45% |
+
+So it works best on people it has recorded, and it isn't a general recogniser. The limits are
+explained in the [pipeline README](https://github.com/mindspeakai-org/mindspeakai-cv-pipeline), and
+[PLAN.md](PLAN.md) has the full plan and what is left.
+
+## What's in here
 
 The code is in three other repositories, linked here as submodules:
 
-| Folder | Repository | Role |
-|---|---|---|
-| `frontend/` | [mindspeakai-cv-frontend](https://github.com/mindspeakai-org/mindspeakai-cv-frontend) | Dashboard |
-| `backend/` | [mindspeakai-cv-backend](https://github.com/mindspeakai-org/mindspeakai-cv-backend) | API and storage |
-| `pipeline/` | [mindspeakai-cv-pipeline](https://github.com/mindspeakai-org/mindspeakai-cv-pipeline) | Computer vision |
+| Folder | Repository | Role | Built with |
+|---|---|---|---|
+| `frontend/` | [mindspeakai-cv-frontend](https://github.com/mindspeakai-org/mindspeakai-cv-frontend) | The dashboard you use | Next.js |
+| `backend/` | [mindspeakai-cv-backend](https://github.com/mindspeakai-org/mindspeakai-cv-backend) | API, storage, background work | FastAPI, SQLite |
+| `pipeline/` | [mindspeakai-cv-pipeline](https://github.com/mindspeakai-org/mindspeakai-cv-pipeline) | Computer vision and training | MediaPipe, OpenCV, scikit-learn |
 
-This one holds the plan, the scripts that start them and the server setup. To get everything:
+This one holds the plan, the scripts that start everything, and the server setup.
 
-```sh
-git clone --recurse-submodules git@github.com:mindspeakai-org/mindspeakai-cv-demo.git
-```
+## Run it on your computer
 
-Each link points at one exact commit. After pushing a change in one of the three, move the link here:
+You need a webcam, about 1.5 GB of disk space, and macOS or Linux. It is developed on a Mac with
+Apple silicon; Linux should work but hasn't been tried. On Windows, use WSL.
 
-```sh
-git add backend && git commit -m "Update backend" && git push
-```
-
-A fresh clone has no branch checked out in those folders: run `git switch main` in one before
-changing it. To fetch the linked versions later, use `git pull --recurse-submodules`.
-
-Needs `uv`, `pnpm`, Node and `ffmpeg`.
+**1. Install the tools:** [git](https://git-scm.com), [uv](https://docs.astral.sh/uv/) (it installs
+Python for you), [Node.js](https://nodejs.org) 20.9 or newer, [pnpm](https://pnpm.io) and
+[ffmpeg](https://ffmpeg.org). On a Mac with [Homebrew](https://brew.sh):
 
 ```sh
-./dev.sh        # then open http://localhost:3000
+brew install git uv node pnpm ffmpeg
 ```
 
-## On a phone
+**2. Get the code**, including the three linked repositories:
 
 ```sh
-./phone.sh      # stop dev.sh first, they share the same data
+git clone --recurse-submodules https://github.com/mindspeakai-org/mindspeakai-cv-demo.git
+cd mindspeakai-cv-demo
 ```
 
-1. Join the same Wi-Fi as this computer and scan the code in the terminal with the phone's camera.
+**3. Start it:**
+
+```sh
+./dev.sh
+```
+
+The first start downloads about 150 MB of Python packages, plus the dashboard's. The dashboard is
+ready first and says it can't reach the backend until you see `Uvicorn running on
+http://127.0.0.1:8000`. That can take several minutes the first time.
+
+**4. Open http://localhost:3000.** Press Ctrl+C in the terminal to stop.
+
+### Your first model
+
+1. **Activities:** add `Combing` as an activity, and `Sitting still` as background. Background clips
+   teach it what to ignore.
+2. **People:** add yourself.
+3. **Record:** choose yourself and `Combing`, and record 10 repetitions. Face the camera with your
+   head, shoulders and hands in view. The first clip takes longer to check, because about 55 MB of
+   pretrained models are downloaded.
+4. Do the same for `Sitting still`.
+5. **Clips:** replay some and check that the drawn lines follow your body.
+6. **Train:** press the button. It needs at least 5 usable clips of each.
+7. **Live:** start combing. It needs a couple of seconds of movement before it answers.
+
+To see names and styles as well, record a second person doing the same activity (at least 5 usable
+clips each), choose **Enrol face** for both on the People page, and train again.
+
+For results you can trust, aim for 25 clips per person and activity over 2 or more separate days.
+Clips from one sitting make it look better than it is.
+
+### If something goes wrong
+
+| Problem | Try |
+|---|---|
+| `frontend`, `backend` or `pipeline` is empty | `git submodule update --init` |
+| "Can't reach the backend" | Wait for `Uvicorn running` in the terminal, or read the error there |
+| "Another backend is already using this data" | Stop the other `dev.sh` or `phone.sh` |
+| Port 3000 or 8000 is in use | Stop the other program that uses it |
+| Every clip fails | Check that `ffmpeg -version` works |
+| The camera is blocked | Allow it in the browser's site settings, then reload |
+| You want to start again | Stop it and delete `backend/data/`. This erases every recording |
+
+## Use it from a phone
+
+On the same Wi-Fi as your computer. Stop `dev.sh` first, because they share the same data.
+
+```sh
+./phone.sh
+```
+
+1. Scan the code in the terminal with the phone's camera.
 2. The browser warns about the certificate, because this computer made it. Choose to continue.
 3. Tap Pair, then allow the camera when asked.
 4. To keep it as an app, use "Add to Home Screen" in the browser's menu.
 
-Only use it on a network you trust. See `backend/README.md` for how it is protected.
+Only use it on a network you trust.
 
-## On the internet
+## Put it on the internet
 
 Invited people record themselves from anywhere. They see only their own clips; you see everything,
 train and use Live. The dashboard goes on Vercel and the API, with the pipeline inside it, on one
 server with Docker. Both need addresses under one domain, such as `app.example.com` and
 `api.example.com`: browsers block the sign-in cookie on a plain `vercel.app` address.
+
+The Docker setup has not been built or run yet, so expect to fix small things.
 
 **Before inviting anyone**, have the wording on the Join page checked for where they live: movement
 and faces can count as biometric data. Decide how long recordings are kept, and use a server with an
@@ -64,19 +164,45 @@ encrypted disk.
    docker compose exec api python -m demo_api.hosted owner-link
    ```
 
-3. Deploy `frontend/` to Vercel with `NEXT_PUBLIC_API_URL=https://api.example.com`, and give it the
-   address `app.example.com`.
+3. Deploy the `frontend` repository to Vercel with `NEXT_PUBLIC_API_URL=https://api.example.com`,
+   and give it the address `app.example.com`.
 4. Open the owner link, add activities, then use **Invite someone** on the People page.
 
 Lost a signed-in device? Add `--revoke` to the last command: it signs out every owner browser.
 
 Nothing is backed up. If you add backups, deleting a person must reach those too.
 
-## On a device
+## Run it on a device, with no server
 
 ```sh
 (cd backend && uv run python -m demo_api.export ../bundle)     # after training
-(cd pipeline && uv run cvdevice run ../bundle)                 # camera, no server
+(cd pipeline && uv run cvdevice run ../bundle)                 # uses the camera
 ```
 
 The bundle holds names and face measurements: treat it as personal data.
+
+## Privacy
+
+- Run locally, recordings stay on your computer, in `backend/data/`. Git ignores that folder.
+- Only record people who agree, and tell them what it is for.
+- Deleting a person deletes their clips, face measurements, and any model that learned from them.
+- Live camera frames are never saved.
+- Face recognition here is for convenience, not security: a photo can fool it.
+
+## Changing the code
+
+Each linked folder is its own repository, and the link points at one exact commit. A fresh clone has
+no branch checked out in them, so switch to one first:
+
+```sh
+cd backend
+git switch main
+# change things, run its checks, commit
+git push
+cd ..
+git add backend && git commit -m "Update backend" && git push      # move the link
+```
+
+To get everyone else's changes, use `git pull --recurse-submodules`.
+
+Each repository's README explains its code and how to run its checks.
