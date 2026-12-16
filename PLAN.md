@@ -104,6 +104,18 @@ yet, and real copies are imperfect; see `pipeline/README.md`.
 ### Phase 5: Later
 Mobile app, then an on-device version for the hardware.
 
+- [x] Use the dashboard from a phone: installable, HTTPS, paired with a one-time code
+- [x] Upright video, switching cameras, keeping the screen on
+- [x] Pack trained models and faces as plain numbers for a device
+- [x] Recognise from a camera with no server, and measure speed
+- [ ] Try it on real iPhones and Android phones
+- [ ] Choose the hardware and run `cvdevice benchmark` on it
+- [ ] Native app, only if the installed web app isn't enough
+
+On an Apple M4: 28 ms a frame and about 470 MB of memory. The aim is 15 frames a second, at least 8.
+
+*Done when a phone can record and recognise, and the chosen hardware runs fast enough by itself.*
+
 ## Recording rules
 
 - 25 reps per person per activity over **2-3 sessions**, with different clothes, lighting and angles.
