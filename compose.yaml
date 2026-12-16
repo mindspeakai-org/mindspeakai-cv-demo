@@ -1,0 +1,33 @@
+# The server: HTTPS in front of the API. See "On the internet" in README.md.
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      DEMO_ORIGINS: ${DEMO_ORIGINS:?Set it in .env}
+    volumes:
+      - data:/data
+    stop_grace_period: 2m # finish the clip being processed
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g # uploads wait here while they arrive
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      start_period: 60s
+
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?Set it in .env}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+
+volumes:
+  data:
+  certificates:

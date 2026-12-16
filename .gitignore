@@ -5,3 +5,4 @@
 .DS_Store
 # Exported models hold personal data
 /bundle/
+/.env

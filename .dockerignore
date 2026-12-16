@@ -1,0 +1,11 @@
+# Only what the server needs. Everything else, recordings above all, stays out of the image.
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/README.md
+!backend/src
+!pipeline/pyproject.toml
+!pipeline/uv.lock
+!pipeline/README.md
+!pipeline/src
+**/__pycache__

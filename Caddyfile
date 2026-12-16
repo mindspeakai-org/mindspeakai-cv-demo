@@ -1,0 +1,8 @@
+{$API_DOMAIN} {
+	# 20 face photos of 4 MB is the largest thing anyone sends.
+	request_body {
+		max_size 90MB
+	}
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy api:8000
+}
