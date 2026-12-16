@@ -24,6 +24,34 @@ Needs `uv`, `pnpm`, Node and `ffmpeg`.
 
 Only use it on a network you trust. See `backend/README.md` for how it is protected.
 
+## On the internet
+
+Invited people record themselves from anywhere. They see only their own clips; you see everything,
+train and use Live. The dashboard goes on Vercel and the API, with the pipeline inside it, on one
+server with Docker. Both need addresses under one domain, such as `app.example.com` and
+`api.example.com`: browsers block the sign-in cookie on a plain `vercel.app` address.
+
+**Before inviting anyone**, have the wording on the Join page checked for where they live: movement
+and faces can count as biometric data. Decide how long recordings are kept, and use a server with an
+encrypted disk.
+
+1. Point `api.example.com` at the server, with ports 80 and 443 open.
+2. Put this folder, with `backend/` and `pipeline/` in it, on the server. Then:
+
+   ```sh
+   cp .env.example .env              # and set both addresses
+   docker compose up -d --build
+   docker compose exec api python -m demo_api.hosted owner-link
+   ```
+
+3. Deploy `frontend/` to Vercel with `NEXT_PUBLIC_API_URL=https://api.example.com`, and give it the
+   address `app.example.com`.
+4. Open the owner link, add activities, then use **Invite someone** on the People page.
+
+Lost a signed-in device? Add `--revoke` to the last command: it signs out every owner browser.
+
+Nothing is backed up. If you add backups, deleting a person must reach those too.
+
 ## On a device
 
 ```sh
