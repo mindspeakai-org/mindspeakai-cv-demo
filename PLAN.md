@@ -59,8 +59,17 @@ nothing about the API or database, so it can move to the hardware later.
 camera; the last item needs real people.
 
 ### Phase 2: Activity recognition
-Combing, brushing teeth, plus "nothing" and lookalike clips. Landmark normalization, training,
-live view. *Done when it works live with few false triggers.*
+Combing, brushing teeth, plus "nothing" and lookalike clips.
+
+- [x] Describe movement relative to the body (distance, position and frame rate don't matter)
+- [x] Train from the dashboard, with accuracy measured on held-out sessions
+- [x] Live view that stays quiet when unsure
+- [ ] Record combing, brushing teeth and background clips of our own people, over 2 sessions each
+- [ ] Works live on those people with few false triggers
+
+*Done when it works live with few false triggers.* Built, but not yet proven on our own recordings.
+On public clips of strangers it recognised 10 of 42 hair brushing clips and misreported 2 of 120
+background clips; see `pipeline/README.md`. Filming from the front matters most.
 
 ### Phase 3: Identity and style
 Face enrolment, and 3 people doing the same activities.
