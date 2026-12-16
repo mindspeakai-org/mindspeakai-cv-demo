@@ -1,0 +1,5 @@
+# Each of these is its own git repository
+/frontend/
+/backend/
+/pipeline/
+.DS_Store

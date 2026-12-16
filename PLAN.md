@@ -1,0 +1,90 @@
+# Home activity and style recognition: demo plan
+
+Record a person doing an activity 10-25 times, train on those clips, then recognise live
+**who** is there, **what** they are doing, **whose style** it is, and whether someone is
+mimicking someone else.
+
+## Core idea: three questions, not one model
+
+| Question | Signal | Approach |
+|---|---|---|
+| **Who** is it? | Face | Pretrained face embedding, enrolled from a few seconds of video |
+| **What** are they doing? | Body and hand motion, plus the object held | Classifier trained on our clips |
+| **Whose style** is it? | Motion only | Style model per activity, trained on our clips |
+
+Mimicry is a comparison of the answers: face says Sam, activity is combing, style matches
+Pritam, so "Sam, you're combing like Pritam."
+
+**The style model must never see the face, clothes or room.** Otherwise it learns
+"Pritam's shirt" instead of Pritam's style, and mimic detection fails.
+
+## Pipeline
+
+```
+Webcam -> pose + hand landmarks -> normalize -> 2-4s windows
+                                                 |-> activity
+                                                 `-> style --.
+Webcam -> face embedding -> identity -------------------------+-> decision
+```
+
+- Pretrained models do the heavy lifting; only small classifiers are trained on our clips.
+- Normalize for body size, position and camera distance.
+- Style features: tempo, stroke length and direction, hand used, starting side, smoothness, pauses.
+- Never augment by mirroring: which hand is used is part of the style.
+- "Unknown" is a valid answer for people, activities and styles.
+
+## Repositories
+
+| Repo | Role | Stack |
+|---|---|---|
+| `frontend/` | Dashboard: record, review, later train and live view | Next.js |
+| `backend/` | API, storage, background processing | FastAPI, SQLite, local disk |
+| `pipeline/` | Computer vision: landmarks, quality checks, later training | MediaPipe, OpenCV |
+
+`backend` imports `pipeline` as a Python package from the sibling folder. `pipeline` knows
+nothing about the API or database, so it can move to the hardware later.
+
+## Phases
+
+### Phase 1: Record and extract
+- [ ] Add people (consent required) and activities
+- [ ] Record N reps with a countdown
+- [ ] Extract pose and hand landmarks, flag bad takes
+- [ ] Replay clips with a skeleton overlay
+- [ ] Delete a person and all their data
+
+*Done when real clips replay with clean landmarks.*
+
+### Phase 2: Activity recognition
+Combing, brushing teeth, plus "nothing" and lookalike clips. Landmark normalization, training,
+live view. *Done when it works live with few false triggers.*
+
+### Phase 3: Identity and style
+Face enrolment, and 3 people doing the same activities.
+*Done when style identifies the person with the face ignored.*
+
+This is the real test of the idea: if motion alone can't separate people, mimic detection
+won't work. Get here quickly.
+
+### Phase 4: Mimic detection
+People deliberately copy each other. *Done when copies trigger it and normal behaviour doesn't.*
+
+### Phase 5: Later
+Mobile app, then an on-device version for the hardware.
+
+## Recording rules
+
+- 25 reps per person per activity over **2-3 sessions**, with different clothes, lighting and angles.
+- Test on a session the model never trained on; otherwise accuracy is misleadingly high.
+- Record background clips: doing nothing, scratching your head, adjusting glasses.
+- First scope: 3 people, 2 activities (combing, brushing teeth).
+
+## Risks
+
+- **Similar styles:** some activities may not vary enough between people.
+- **Combing vs touching hair:** landmarks can't see the comb; may need an object or image signal.
+- **Hidden hands:** hands go behind the head when combing, so camera placement matters.
+- **Privacy:** faces and movement patterns can be biometric data. Local processing, consent and
+  real deletion from day one.
+- **Licences:** check before shipping. InsightFace pretrained models are non-commercial;
+  Ultralytics YOLO is AGPL unless licensed.
