@@ -1,0 +1,12 @@
+[submodule "frontend"]
+	path = frontend
+	url = ../mindspeakai-cv-frontend.git
+	branch = main
+[submodule "backend"]
+	path = backend
+	url = ../mindspeakai-cv-backend.git
+	branch = main
+[submodule "pipeline"]
+	path = pipeline
+	url = ../mindspeakai-cv-pipeline.git
+	branch = main

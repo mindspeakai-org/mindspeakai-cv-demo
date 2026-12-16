@@ -2,8 +2,28 @@
 
 See [PLAN.md](PLAN.md) for the plan and progress.
 
-`frontend/`, `backend/` and `pipeline/` are separate git repositories, checked out side by side.
-This repository holds only the plan and the script that starts them.
+The code is in three other repositories, linked here as submodules:
+
+| Folder | Repository | Role |
+|---|---|---|
+| `frontend/` | [mindspeakai-cv-frontend](https://github.com/mindspeakai-org/mindspeakai-cv-frontend) | Dashboard |
+| `backend/` | [mindspeakai-cv-backend](https://github.com/mindspeakai-org/mindspeakai-cv-backend) | API and storage |
+| `pipeline/` | [mindspeakai-cv-pipeline](https://github.com/mindspeakai-org/mindspeakai-cv-pipeline) | Computer vision |
+
+This one holds the plan, the scripts that start them and the server setup. To get everything:
+
+```sh
+git clone --recurse-submodules git@github.com:mindspeakai-org/mindspeakai-cv-demo.git
+```
+
+Each link points at one exact commit. After pushing a change in one of the three, move the link here:
+
+```sh
+git add backend && git commit -m "Update backend" && git push
+```
+
+A fresh clone has no branch checked out in those folders: run `git switch main` in one before
+changing it. To fetch the linked versions later, use `git pull --recurse-submodules`.
 
 Needs `uv`, `pnpm`, Node and `ffmpeg`.
 
@@ -36,7 +56,7 @@ and faces can count as biometric data. Decide how long recordings are kept, and 
 encrypted disk.
 
 1. Point `api.example.com` at the server, with ports 80 and 443 open.
-2. Put this folder, with `backend/` and `pipeline/` in it, on the server. Then:
+2. On the server, clone this repository with its submodules, as above. Then, in its folder:
 
    ```sh
    cp .env.example .env              # and set both addresses
