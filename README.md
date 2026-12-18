@@ -15,7 +15,10 @@ from them, and then watches a camera to answer, live:
 Put together, they show when someone is imitating someone else: *the face says Sam, but the combing
 looks like Alex's.* "Not sure" is always an allowed answer, because a wrong claim is worse than none.
 
-The long-term goal is a small device at home that does this by itself, with no server.
+The long-term goal is a small device at home that does this by itself, with no server, and that
+understands the whole room: who is there, what is around them, and what they do with it. The first
+step of that is built: the **Monitor** page finds every person, household object and pet a camera
+sees, with no training. [PERCEPTION.md](PERCEPTION.md) explains how, how well and how fast.
 
 ## How it works
 
@@ -115,6 +118,13 @@ clips each), choose **Enrol face** for both on the People page, and train again.
 For results you can trust, aim for 25 clips per person and activity over 2 or more separate days.
 Clips from one sitting make it look better than it is.
 
+### Look around a room
+
+**Monitor** needs no recordings, training or enrolled faces. Press **Start monitoring** and it
+draws a box round every person, household object and pet it sees, with counts and how fast it is
+going. It can watch a video file instead of the camera. The first start downloads the detector
+(20 MB).
+
 ### If something goes wrong
 
 | Problem | Try |
@@ -186,7 +196,8 @@ The bundle holds names and face measurements: treat it as personal data.
 - Run locally, recordings stay on your computer, in `backend/data/`. Git ignores that folder.
 - Only record people who agree, and tell them what it is for.
 - Deleting a person deletes their clips, face measurements, and any model that learned from them.
-- Live camera frames are never saved.
+- Live camera frames are never saved, on Live or on Monitor. Monitor keeps no record of what it
+  saw, and identifies nobody: a person is a box, not a name.
 - Face recognition here is for convenience, not security: a photo can fool it.
 
 ## Changing the code

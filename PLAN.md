@@ -128,6 +128,25 @@ Invited people record themselves; only the owner sees everyone's clips, trains a
 
 *Done when someone elsewhere can record usable clips from their own phone.*
 
+### Phase 7: See the whole room
+The base for understanding a home: who is there, what is around them, and later what they do with
+it. Details, measurements and decisions are in [PERCEPTION.md](PERCEPTION.md).
+
+- [x] Find every person, household object and pet in a frame, with one pretrained detector and
+  no training
+- [x] One observation format, shared by Python and TypeScript, that later steps can read instead
+  of looking at the frame again
+- [x] Monitor page: live boxes and counts from a camera or a video file, start, pause and stop,
+  camera health and speed. Owner only
+- [x] Measured on public household footage and on this computer
+- [ ] Follow each person and object from frame to frame (tracking), then remember them
+- [ ] Body points for everyone in view, from the people already found
+- [ ] Who is holding or using what, and where things are in the room
+- [ ] Measure on the chosen hardware and on our own rooms, with a real camera
+- [ ] More than one camera
+
+*Done when it reliably reports who and what is in a room, live, on the hardware.*
+
 ## Recording rules
 
 - 25 reps per person per activity over **2-3 sessions**, with different clothes, lighting and angles.
@@ -144,4 +163,5 @@ Invited people record themselves; only the owner sees everyone's clips, trains a
   real deletion from day one. Phase 6 gives up local processing for invited contributors, so they
   must be told and agree first.
 - **Licences:** check before shipping. InsightFace pretrained models are non-commercial;
-  Ultralytics YOLO is AGPL unless licensed.
+  Ultralytics YOLO is AGPL unless licensed, which is why the room detector is YOLOX (Apache-2.0).
+  COCO, which it learned from, has its own image terms; see PERCEPTION.md.
