@@ -139,13 +139,42 @@ it. Details, measurements and decisions are in [PERCEPTION.md](PERCEPTION.md).
 - [x] Monitor page: live boxes and counts from a camera or a video file, start, pause and stop,
   camera health and speed. Owner only
 - [x] Measured on public household footage and on this computer
-- [ ] Follow each person and object from frame to frame (tracking), then remember them
-- [ ] Body points for everyone in view, from the people already found
+- [x] Follow each person from frame to frame (Phase 8)
+- [x] Body points for everyone in view, from the people already found (Phase 8)
+- [ ] Follow and remember objects
 - [ ] Who is holding or using what, and where things are in the room
 - [ ] Measure on the chosen hardware and on our own rooms, with a real camera
 - [ ] More than one camera
 
 *Done when it reliably reports who and what is in a room, live, on the hardware.*
+
+### Phase 8: Follow the people in a room
+Each person followed, named when their face or the owner says so, with their posture and how long
+they have held it, and a history the owner can correct. Details, measurements and decisions are in
+[HUMAN_INTELLIGENCE.md](HUMAN_INTELLIGENCE.md).
+
+- [x] Track people from frame to frame (ByteTrack-style, on the boxes already found, with the
+  detector's weaker person boxes), with tentative, confirmed, lost and ended tracks
+- [x] The room's state: occupied, empty, uncertain, paused or unavailable, with coverage gaps
+- [x] Body points for each person on their own box, scheduled so it stays fast
+- [x] Sitting, standing, walking, lying or unknown, for each person, smoothed over time
+- [x] Enrolled faces name people, cautiously; the owner can assign, correct and clear
+- [x] Segments: a track is split wherever continuity is uncertain, so a mix-up never moves
+  anyone's history to someone else
+- [x] Durations from timed intervals: nothing counted while paused or not watching
+- [x] History: sessions, segments, posture and room intervals and events, kept 30 days, deleted
+  with the person; recorded videos kept apart
+- [x] Monitor page: people, timeline, history and today's totals
+- [x] Repeatable evaluation of tracking, postures, timers and identity on labelled footage
+- [ ] Doorway arrivals on real footage (built, experimental, tested only in simulation)
+- [ ] Walking that is a step or two, and people standing with hidden legs (read as walking)
+- [ ] Postures for waist-up views, people at tables, bending forward, and lying under covers
+- [ ] Faces in monitoring evaluated with enrolled people (tested so far with scripted faces only)
+- [ ] False tracks on things that look like people (clothes on a door)
+- [ ] Recognising someone again after they leave (appearance), across cameras
+- [ ] Measure on our own rooms with a real camera, and on the hardware
+
+*Done when it follows a household's people through a day with correct totals, on the hardware.*
 
 ## Recording rules
 

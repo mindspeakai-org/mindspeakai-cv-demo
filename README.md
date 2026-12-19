@@ -17,8 +17,10 @@ looks like Alex's.* "Not sure" is always an allowed answer, because a wrong clai
 
 The long-term goal is a small device at home that does this by itself, with no server, and that
 understands the whole room: who is there, what is around them, and what they do with it. The first
-step of that is built: the **Monitor** page finds every person, household object and pet a camera
-sees, with no training. [PERCEPTION.md](PERCEPTION.md) explains how, how well and how fast.
+steps of that are built: the **Monitor** page finds every person, household object and pet a
+camera sees, with no training ([PERCEPTION.md](PERCEPTION.md)), and follows each person: who they
+are, whether they are sitting, standing, walking or lying down, for how long, and what happened
+while it watched ([HUMAN_INTELLIGENCE.md](HUMAN_INTELLIGENCE.md)).
 
 ## How it works
 
@@ -121,9 +123,12 @@ Clips from one sitting make it look better than it is.
 ### Look around a room
 
 **Monitor** needs no recordings, training or enrolled faces. Press **Start monitoring** and it
-draws a box round every person, household object and pet it sees, with counts and how fast it is
-going. It can watch a video file instead of the camera. The first start downloads the detector
-(20 MB).
+draws a box round every person, household object and pet it sees, gives each person a number,
+and shows their posture and for how long, whether the room is occupied, a timeline, and today's
+totals for each person. People with an enrolled face are named; you can name anyone else, or
+correct a name, from their card. It can watch a video file instead of the camera; what it sees in
+a video is kept apart from the household's history. The first start downloads the detector
+(20 MB), and the first person the pose model (9 MB).
 
 ### If something goes wrong
 
@@ -196,8 +201,10 @@ The bundle holds names and face measurements: treat it as personal data.
 - Run locally, recordings stay on your computer, in `backend/data/`. Git ignores that folder.
 - Only record people who agree, and tell them what it is for.
 - Deleting a person deletes their clips, face measurements, and any model that learned from them.
-- Live camera frames are never saved, on Live or on Monitor. Monitor keeps no record of what it
-  saw, and identifies nobody: a person is a box, not a name.
+- Live camera frames are never saved, on Live or on Monitor. Monitor keeps a history of times and
+  postures (who sat when, when the room was empty), never pictures, faces or body points. It names
+  only people enrolled with consent, or whom you name. Unknown visitors stay anonymous and their
+  faces are not kept. History is deleted after 30 days, with the person, or from the Monitor page.
 - Face recognition here is for convenience, not security: a photo can fool it.
 
 ## Changing the code

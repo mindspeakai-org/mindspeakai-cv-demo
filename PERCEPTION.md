@@ -7,7 +7,8 @@ learning routines, will build on what this produces instead of looking at the pi
 
 This page explains how it works, why it was built this way, and how well and how fast it works,
 measured on this project's development machine. [PLAN.md](PLAN.md) (Phase 7) lists what is done
-and what is next.
+and what is next. Following people from frame to frame, their postures and identities, built on
+this, is in [HUMAN_INTELLIGENCE.md](HUMAN_INTELLIGENCE.md).
 
 ## How it works
 
@@ -280,15 +281,17 @@ accounts (its rules are tested with the test client).
 ## Privacy and access
 
 - **Frames stay in memory.** The browser keeps one frame at a time; the backend decodes it, runs
-  the detector and lets it go. Nothing is written to disk, the database or the log. Observations are
-  sent back and not kept.
+  the detector and lets it go. Frames are never written to disk, the database or the log.
+  Observations are sent back; since people are followed, what they did is kept as history (times
+  and postures, never pictures): see [HUMAN_INTELLIGENCE.md](HUMAN_INTELLIGENCE.md).
 - **Nothing leaves the computer** apart from the one-time model download from GitHub.
 - **Nothing starts by itself.** The camera turns on only after pressing Start, and the browser asks
   permission first. A status line always says whether frames are being analysed. Pause stops
   sending at once; Stop turns the camera off and closes the connection.
 - **Owner only.** On the hosted server, invited contributors can't open the Monitor page, connect
   to `WS /monitor` (closed with 1008) or read `GET /monitor`. Browsers from other sites are refused.
-- **Nobody is identified.** No faces are recognised or enrolled here; a person is a box.
+- **Nobody is identified by the detector.** A person is a box. Naming people, from enrolled faces
+  or by the owner, comes later and is in HUMAN_INTELLIGENCE.md.
 - **Bad input is refused** before decoding: anything over 4 MB, not a JPEG, or whose header claims
   more than 1920 pixels a side (a small file can claim a huge image), with code 4400. Status
   messages over 100 characters are refused too.
@@ -317,8 +320,8 @@ Ultralytics YOLO26s with ByteTrack. What was taken, changed or left:
 
 - Accuracy is the detector's: small and distant people, small objects, partly hidden pets and the
   species of pets are the weak points, as measured above.
-- Each frame stands alone. Counts flicker when someone is missed for a frame, and there is no
-  "the same person as before".
+- Each frame stands alone here. Counts flicker when someone is missed for a frame. People are
+  now followed across frames ([HUMAN_INTELLIGENCE.md](HUMAN_INTELLIGENCE.md)); objects are not.
 - Only COCO's classes. See above for what that leaves out.
 - A TV that isn't detected lets people on its screen through, and pets on a screen are always
   counted. Something taken for a TV, such as a window or a cat house, could hide a person inside it.
@@ -333,8 +336,8 @@ Ultralytics YOLO26s with ByteTrack. What was taken, changed or left:
 
 | Next | Where it plugs in |
 |---|---|
-| **Tracking** people and objects across frames (ByteTrack-style, on the boxes already found) | Reads `Observation`s in order, by `timestamp_ms`. Adds a track number; the detector doesn't change |
-| **Body points** for each person | Runs on the person boxes, instead of on the whole frame |
+| **Tracking** people across frames: done, see [HUMAN_INTELLIGENCE.md](HUMAN_INTELLIGENCE.md). Objects next | Reads `Observation`s in order, by `timestamp_ms`. Adds a track number; the detector doesn't change |
+| **Body points** for each person: done, see the same | Runs on the person boxes, instead of on the whole frame |
 | **Who is using what** | Person boxes, hand points and object boxes of the same observation |
 | **Where things are** | Object boxes over time, per `camera_id` |
 | **Activities and routines** | Sequences of tracked observations |
