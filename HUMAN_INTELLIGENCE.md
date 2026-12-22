@@ -23,7 +23,7 @@ faces, or **not tested**.
 ```mermaid
 flowchart TB
   subgraph browser[Browser: Monitor page]
-    camera[Camera or video] --> frame[640 px JPEG + time,<br/>one at a time]
+    camera[Camera or video] --> frame[1280 px JPEG + time,<br/>one at a time]
     dashboard[Boxes, track numbers, names, postures,<br/>skeletons, people cards, timeline, today]
   end
   subgraph backend[Backend: monitor.py, history.py]
@@ -140,9 +140,10 @@ track segments (below), which are kept.
 - A wrong box in one frame never occupies an empty room: only confirmed tracks (3 sightings) count.
 - Pausing or losing the camera ends coverage at once: the room's interval ends at the last frame,
   every posture interval ends, and the gap is recorded. After it, people who are still where they
-  were carry on (same track, new posture interval); anyone whose box now overlaps where they were
-  by less than 0.5 IoU starts a new segment (`moved_during_gap`); after a gap over 30 seconds
-  everyone starts afresh.
+  were carry on (same track, new posture interval). Anyone whose box now overlaps where they were
+  by less than 0.5 IoU starts a new segment (`moved_during_gap`), and so does anyone who was not
+  sitting or lying there, if the gap was over 2 seconds (`was_away`, since Phase 9A.4). After a gap
+  over 30 seconds everyone starts afresh.
 - Watching begins with the first frame analysed after the models load. The first frame of a
   backend's life waits seconds for them; it is answered with what was found, without people
   being followed (no `session_id` or `tracks` in that reply), or every first session would begin
@@ -255,12 +256,20 @@ already in view), `suspended` (overlapping someone, so faces aren't trusted).
 
 ### Faces, cautiously
 
+Phase 9B made this work across a room; what was measured is in [PHASE_9B.md](PHASE_9B.md).
+
 - The existing face reader (YuNet to find faces, SFace to compare, as Live uses) looks at people
-  due a look: every 0.5 s until a segment is named, every 2 s after, to notice a mistake.
+  due a look: every 0.5 s until a segment is named, every 2 s after, to notice a mistake. It looks
+  only in the top of each person's box, for faces from 24 pixels wide.
 - A face is someone's only if it lies in the top 60% of their box (unless lying), in nobody else's
   box, and near their pose's nose.
-- **One look never names anyone.** 3 looks must agree, with no rival seen twice. 2 looks each at two
-  people: ambiguous. 3 looks matching nobody: a visitor (`unknown`), whose face is never kept.
+- **One look never names anyone.** 3 looks must agree, with no rival seen twice; or the average of at
+  least 3 looks matches someone, and no single look matched anyone else. 2 looks each at two
+  people: ambiguous. 3 clear looks unlike everyone: a visitor (`unknown`), whose face is never kept.
+  A look that is neither like nor unlike counts for nothing by itself.
+- **Clothes only ever say "probably".** Just after a crossing or up to 5 s out of sight, someone
+  dressed clearly most like the person lost is shown as `likely` until a face says who they are. It
+  is never saved, and never names a segment.
 - **A recognised segment changing its mind**: 3 of the last 6 looks at someone else end the segment
   at the first of them, and a new one starts.
 - **Nobody is two people at once**: a face naming someone already given to another person in view
@@ -277,7 +286,9 @@ A segment ends, and a new one begins, whenever continuity becomes uncertain:
 |---|---|
 | Two people's boxes overlap (IoU 0.35). The time overlapping is its own segment, marked unreliable, which faces never name. Someone out of sight for a moment counts where they are thought to be, so two people merged into one box are still overlapping | `crowded` |
 | They part again (IoU below 0.2 with everyone) | `separated` |
-| Someone vanishes beside another person for over 0.5 s: the one beside them is uncertain from the moment they vanished, and they are when seen again | `beside_hidden`, `was_hidden` |
+| Someone vanishes beside another person for over 0.5 s: the one beside them is uncertain from the moment they vanished, and they are when seen again. "Beside" is where they were last seen, or where the tracker expects them (Phase 9A.4) | `beside_hidden`, `was_hidden` |
+| Someone was out of sight, or not watched, for over 2 s. If they were sitting or lying and are found there, they were only missed and keep their name; anyone else may have left, and this may be someone new (Phase 9A.4) | `was_away` |
+| Someone named by their face comes back after 0.5 s or more, and the next looks at their face, at least three taken together, are unlike everyone enrolled. The name ends when they came back, not when it was noticed (Phase 9A.4) | `not_recognised` |
 | Someone appears beside another (a quarter of the smaller box shared): the other may have been hiding them | `appeared_beside` |
 | Someone moved while the camera was off: whoever they were ends when last seen, and the new segment begins when they are seen again | `moved_during_gap` |
 | Faces say the segment has become someone else | `identity_conflict`, `identity_overlap` |
@@ -285,7 +296,10 @@ A segment ends, and a new one begins, whenever continuity becomes uncertain:
 
 Identity evidence stays with the segment it was seen in. A new segment starts unidentified (or
 suspended) and needs its own evidence, so a tracking mix-up can only ever mislabel the short
-segment after it, never a person's history. A segment begun for any reason while its person
+segment after it, never a person's history. **What this can't catch:** someone who takes a named
+person's place within 2 seconds (3 if the pictures stall), or their seat within 5, and never shows
+their face; and a name the
+owner gave by hand, which faces never overrule. A segment begun for any reason while its person
 still overlaps someone is unreliable too, whatever the reason was.
 
 ### The owner's corrections
@@ -382,6 +396,8 @@ All owner only. Contributors are refused (403), as `tests/test_hosted.py` checks
 | `DELETE /monitor/sessions/{id}` | Delete one (409 while being watched) |
 | `DELETE /monitor/history` | Delete all but the live one |
 | `PUT /monitor/segments/{id}/person` | Assign, correct or clear who a segment was (404, 409) |
+| `GET /monitor/presence` | Who has been here in the session being watched, whether they still are, and the latest arrivals and departures. `null` when nothing is watched |
+| `GET /people/{id}/memory?source=` | What is remembered of someone, from `camera` or `video`: first and last seen, visits, seconds in each posture, sessions |
 | `GET /monitor/summary?date=&tz=` | One local day: each person's (and unidentified people's) seconds in each posture, observed time, and the room's time in each state, coverage and gaps |
 | `GET`, `PUT`, `DELETE /monitor/doorway` | The experimental doorway, per camera |
 
@@ -396,7 +412,10 @@ A track in an observation:
   "bbox": [120, 80, 300, 420],
   "confidence": 0.94,
   "crowded": false,
-  "identity": {"person_id": 2, "name": "Sam", "source": "face", "status": "recognised"},
+  "identity": {
+    "person_id": 2, "name": "Sam", "source": "face", "status": "recognised",
+    "confidence": 0.93, "alike": 0.56, "face_seen": 1766102399000, "likely": null
+  },
   "posture": {"state": "sitting", "since": 1766102275000, "seconds": 125.0},
   "observed_seconds": 310.4,
   "first_seen": 1766102100000,
@@ -429,6 +448,9 @@ the socket, and history and totals from the REST routes.
   ("Nobody in particular") from the card; a refusal (already someone else in view) is shown on it.
   If the person's segment changes while the form is open, the form closes, so a choice made for
   one stretch can't land on the next.
+- **Who is present**: everyone named this session: here now, with posture and time in the room,
+  probably here, not sure, or when they left; and the latest arrivals and departures. Someone's
+  whole history is on the People page.
 - **Timeline**: what happened this session, newest first, from the session's history and the
   live events, without duplicates. Starting and stopping aren't listed twice. A correction made
   later to a video's session is timed by the clock, not as a place in the video. Once the session
@@ -683,8 +705,9 @@ one person's history to another:
 - The price is **fragmentation** where people overlap: in mixkit_42262 two people dance, swap
   sides twice and hug, and each person's time is split into many short segments, many marked
   uncertain. Naming them takes more assignments, or faces seen again later.
-- **Face recognition on real faces was not evaluated**: none of these people is enrolled, and
-  enrolling strangers from stock footage was not done. Faces are tested with scripted faces in the
+- **Face recognition was not evaluated here**: none of these people is enrolled, and
+  enrolling strangers from stock footage was not done. It was tried in Phase 9B with two research
+  volunteers ([PHASE_9B.md](PHASE_9B.md)). Faces are also tested with scripted faces in the
   pipeline and backend tests (one look never names anyone, two people's faces name nobody, nobody
   is two people at once, a recognised segment that becomes someone else is split).
 
@@ -840,7 +863,7 @@ open until restart; the doorway has no keyboard way to draw it.
 
 | Part | Licence | Notes |
 |---|---|---|
-| YOLOX-Tiny | Apache-2.0 | Unchanged; COCO's image terms as in PERCEPTION.md |
+| D-FINE-N (default since Phase 9A.1), YOLOX-Tiny | Apache-2.0 | COCO's image terms as in PERCEPTION.md |
 | MediaPipe Pose Landmarker (full) | Apache-2.0 | Model card permits commercial use |
 | YuNet, SFace (OpenCV Zoo) | MIT, Apache-2.0 | Already used by Live |
 | Tracker, posture rules, room | This project's code | From the ByteTrack paper (MIT code not copied) and T1's research |
@@ -879,17 +902,18 @@ What it gets wrong, or hasn't been tried on:
   often misses them, which can empty the room after 5 seconds (the lobby footage above).
 - **Identity is cautious by design**: people who overlap lose their identity until faces or the
   owner name them again, so in a busy room much of the time stays unidentified, as separate
-  segments that need naming. Nobody is recognised from behind or across the room.
-- **Faces** were tested with scripted faces only; real enrolled faces in monitoring have not been
-  evaluated. Face recognition is for convenience, not security: a photo can fool it.
+  segments that need naming. Nobody is recognised from behind, or from more than about 5 metres.
+- **Faces** were tried with two enrolled research volunteers only, named in 11 of 16 clips and never
+  wrongly, on the clips the settings were chosen with ([PHASE_9B.md](PHASE_9B.md)). Face recognition
+  is for convenience, not security: a photo can fool it.
 - **Someone out of sight for a moment still counts where they were** (for up to 5 seconds of
   watching), so anyone standing there stays unidentified until then: two people merged into one
   box must not be named from one face.
 - **Segments of no length**: a segment can end the moment it begins (someone put on hold who
   leaves in that frame). It holds no time, so totals are unaffected, but it is still listed in the
   session's history.
-- **Someone who leaves and comes back** is a new track and a new segment, unidentified until
-  recognised or named. There is no appearance-based re-identification yet.
+- **Someone who leaves and comes back** is a new track and a new segment, unidentified until their
+  face is recognised or the owner names them. Clothes don't name anyone, by design.
 - **Doorway arrivals are experimental**: tested only with scripted boxes. The doorway is drawn
   with a pointer; there is no keyboard way to draw it yet.
 - **A reconnection starts a new session.** Totals per day are unaffected (they add up sessions),
@@ -909,9 +933,9 @@ What it gets wrong, or hasn't been tried on:
 ## Running and checking it
 
 ```sh
-./dev.sh                                   # then open http://localhost:3000/monitor
+./start.sh                                 # then open http://localhost:3000/monitor
 
-# If MediaPipe fails to load libGLESv2, point LD_LIBRARY_PATH at a folder that has it.
+# If MediaPipe or a model is missing: (cd pipeline && uv run cvdoctor) says what, and how to fix it.
 
 cd pipeline
 uv run pytest && uv run ruff check . && uv run ruff format --check .

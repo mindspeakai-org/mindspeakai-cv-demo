@@ -15,13 +15,13 @@ this, is in [HUMAN_INTELLIGENCE.md](HUMAN_INTELLIGENCE.md).
 ```mermaid
 flowchart LR
   subgraph browser[Browser: frontend]
-    camera[Camera or video file] --> sample[Latest frame, 640 px JPEG,<br/>at most 15 a second]
+    camera[Camera or video file] --> sample[Latest frame, 1280 px JPEG,<br/>at most 15 a second]
     overlay[Monitor page:<br/>boxes, counts, health]
   end
   subgraph server[Backend]
     socket[WS /monitor:<br/>checks the frame and who sent it] --> detect
     subgraph pipeline[Pipeline: cvpipeline.scene]
-      detect[One detector pass:<br/>YOLOX-Tiny, 80 classes] --> split[People, household objects, pets]
+      detect[One detector pass:<br/>D-FINE-N, 80 classes] --> split[People, household objects, pets]
       split --> observation[Observation]
     end
   end
@@ -31,7 +31,7 @@ flowchart LR
 ```
 
 1. **The browser takes a frame** from the camera (or a video file played on the page), shrinks it
-   to 640 pixels along its longer side and sends it as a JPEG with its time. It sends the next
+   to 1280 pixels along its longer side (640 until Phase 9B; the measurements below used 640) and sends it as a JPEG with its time. It sends the next
    frame only when the answer to the last has come back, so a slow computer analyses fewer frames
    rather than falling behind, and the frame analysed is always the newest. At most 15 a second.
 2. **The backend checks the frame** (size, a real JPEG, not claiming to be huge) and the sender
@@ -99,6 +99,13 @@ so a gap in observations always has a known cause. Nothing is assigned an identi
 is a new, unrelated detection in every frame. Tracking will add that later.
 
 ## The detector, and why
+
+**Since Phase 9A.1 the default is D-FINE-N at 512 pixels** (Apache-2.0; the official weights,
+pretrained on COCO, converted to ONNX by `onnx-community/dfine-nano-coco-ONNX`), run the same way.
+Compared with YOLOX-Tiny on the same frames and end to end, it found more of the people really
+there, invented almost none, and costs about the same (54 against 48 ms a frame here):
+[PHASE_9A_1.md](PHASE_9A_1.md). It reports people from 0.55. YOLOX remains available
+(`SceneDetector("yolox_tiny")`), and the choice and measurements below are Phase 3's.
 
 **[YOLOX](https://github.com/Megvii-BaseDetection/YOLOX)-Tiny at 416 pixels**, from Megvii's
 official release, run by OpenCV's own DNN module, which the pipeline already uses for faces. It
@@ -347,7 +354,7 @@ Ultralytics YOLO26s with ByteTrack. What was taken, changed or left:
 ## Running and checking it
 
 ```sh
-./dev.sh                                   # then open http://localhost:3000/monitor
+./start.sh                                 # then open http://localhost:3000/monitor
 
 cd pipeline
 uv run pytest && uv run ruff check . && uv run ruff format --check .

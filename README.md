@@ -20,7 +20,16 @@ understands the whole room: who is there, what is around them, and what they do 
 steps of that are built: the **Monitor** page finds every person, household object and pet a
 camera sees, with no training ([PERCEPTION.md](PERCEPTION.md)), and follows each person: who they
 are, whether they are sitting, standing, walking or lying down, for how long, and what happened
-while it watched ([HUMAN_INTELLIGENCE.md](HUMAN_INTELLIGENCE.md)).
+while it watched ([HUMAN_INTELLIGENCE.md](HUMAN_INTELLIGENCE.md)). How reliable that is, measured on
+labelled footage it was not tuned on, and how to test it live, is in [PHASE_9A.md](PHASE_9A.md);
+what limits its accuracy, the detectors and classifiers compared, and what footage would help
+most are in [PHASE_9A_1.md](PHASE_9A_1.md); the guided household data collection studio,
+annotation tool, dataset integrity controls, posture training pipeline and scheduling benchmarks
+are in [PHASE_9A_2.md](PHASE_9A_2.md) and [HOUSEHOLD_RECORDING_GUIDE.md](HOUSEHOLD_RECORDING_GUIDE.md).
+What was checked before the first pilot in a real room, and what is still unproven, is in
+[PHASE_9A_4.md](PHASE_9A_4.md). How it recognises people again and remembers them, with a 10-minute
+demonstration to try, is in [PHASE_9B.md](PHASE_9B.md).
+It is a working prototype, not yet accurate enough to depend on.
 
 ## How it works
 
@@ -71,8 +80,9 @@ This one holds the plan, the scripts that start everything, and the server setup
 
 ## Run it on your computer
 
-You need a webcam, about 1.5 GB of disk space, and macOS or Linux. It is developed on a Mac with
-Apple silicon; Linux should work but hasn't been tried. On Windows, use WSL.
+Monitor accepts a webcam or a recorded video. Allow about 1.5 GB of disk space.
+The demo runs on macOS and Linux. On Windows, use WSL. On Ubuntu, install `libgles2`
+for MediaPipe if missing. The launcher can also use the x86-64 Mesa 2404 snap when installed.
 
 **1. Install the tools:** [git](https://git-scm.com), [uv](https://docs.astral.sh/uv/) (it installs
 Python for you), [Node.js](https://nodejs.org) 20.9 or newer, [pnpm](https://pnpm.io) and
@@ -92,14 +102,47 @@ cd mindspeakai-cv-demo
 **3. Start it:**
 
 ```sh
-./dev.sh
+./start.sh
 ```
 
-The first start downloads about 150 MB of Python packages, plus the dashboard's. The dashboard is
-ready first and says it can't reach the backend until you see `Uvicorn running on
-http://127.0.0.1:8000`. That can take several minutes the first time.
+This one command installs what is missing, fetches and checks the models, checks this computer and
+the saved data, builds the dashboard, and runs everything. If something is wrong it says what to do
+about it. It restarts a part that stops, and Ctrl+C ends it all. The first start needs the internet
+and downloads about 150 MB of Python packages, plus the dashboard's; after that it works offline.
+Keep ports 8000 and 3000 free.
 
-**4. Open http://localhost:3000.** Press Ctrl+C in the terminal to stop.
+**To use it in your own home,** go on with [PILOT_QUICKSTART.md](PILOT_QUICKSTART.md).
+(`./dev.sh` does the same for changing the code: it reloads as you edit.)
+
+**4. Open http://localhost:3000/check** to see whether the camera and the computer are ready, then
+**Monitor**. Under **Watch**, select **A video file** and
+choose a short, consented recording with a full-body view, or use the camera.
+Press **Start monitoring**. Try standing, sitting and walking, then stop and review
+the timeline. Monitor keeps event history locally. Press Ctrl+C to stop both servers.
+Open **Validation details** under the people to see how sure each posture is, boxes not yet
+counted as people, the answer rate and round-trip times, and what the tracker did; **Download
+log** saves those numbers (no pictures) to compare runs ([PHASE_9A.md](PHASE_9A.md#validation-mode)).
+
+### Check the prototype without a camera
+
+With the demo stopped, run these commands from the project root.
+
+```sh
+(cd frontend && pnpm install --frozen-lockfile && pnpm exec playwright install chromium)
+./start.sh --check
+```
+
+The check uses a temporary database and plays a test pattern in Chromium through the real
+Monitor page. It checks for inference results, loaded detector, pose and face models, and
+completed playback. The first run may download model weights. There are no people in the
+test pattern, so this checks connectivity and model loading only. Recognition accuracy
+still needs testing on real recordings.
+
+If a model or library is missing, `(cd pipeline && uv run cvdoctor)` lists everything monitoring
+needs (Python packages, MediaPipe's `libGLESv2`, the detector, pose and face models) and how to
+fix what isn't there. MediaPipe's library is found without setting any path: the system's, a Mesa
+snap, or one that `cvdoctor --fetch-gles` unpacks without sudo on Debian and Ubuntu.
+`cvdoctor --download` fetches the models now instead of on first use.
 
 ### Your first model
 
@@ -125,8 +168,9 @@ Clips from one sitting make it look better than it is.
 **Monitor** needs no recordings, training or enrolled faces. Press **Start monitoring** and it
 draws a box round every person, household object and pet it sees, gives each person a number,
 and shows their posture and for how long, whether the room is occupied, a timeline, and today's
-totals for each person. People with an enrolled face are named; you can name anyone else, or
-correct a name, from their card. It can watch a video file instead of the camera; what it sees in
+totals for each person. People with an enrolled face are named, and named again when they come back;
+you can name anyone else, or correct a name, from their card. **Who is present** shows who is here
+and who came and went; **History** on the People page shows what is remembered of someone. It can watch a video file instead of the camera; what it sees in
 a video is kept apart from the household's history. The first start downloads the detector
 (20 MB), and the first person the pose model (9 MB).
 
@@ -136,7 +180,7 @@ a video is kept apart from the household's history. The first start downloads th
 |---|---|
 | `frontend`, `backend` or `pipeline` is empty | `git submodule update --init` |
 | "Can't reach the backend" | Wait for `Uvicorn running` in the terminal, or read the error there |
-| "Another backend is already using this data" | Stop the other `dev.sh` or `phone.sh` |
+| "Another backend is already using this data" | Stop the other `start.sh`, or the terminal it runs in |
 | Port 3000 or 8000 is in use | Stop the other program that uses it |
 | Every clip fails | Check that `ffmpeg -version` works |
 | The camera is blocked | Allow it in the browser's site settings, then reload |
@@ -144,11 +188,13 @@ a video is kept apart from the household's history. The first start downloads th
 
 ## Use it from a phone
 
-On the same Wi-Fi as your computer. Stop `dev.sh` first, because they share the same data.
+On the same Wi-Fi as your computer. Stop `start.sh` first, because they share the same data.
 
 ```sh
-./phone.sh
+./start.sh --phone
 ```
+
+On Windows it first says how to let phones reach it.
 
 1. Scan the code in the terminal with the phone's camera.
 2. The browser warns about the certificate, because this computer made it. Choose to continue.
@@ -200,7 +246,12 @@ The bundle holds names and face measurements: treat it as personal data.
 
 - Run locally, recordings stay on your computer, in `backend/data/`. Git ignores that folder.
 - Only record people who agree, and tell them what it is for.
-- Deleting a person deletes their clips, face measurements, and any model that learned from them.
+- Deleting a person deletes their clips, their household footage and its labels, their face
+  measurements, their history, and any activity or style model that learned from them. A household
+  posture model that learned from them is marked and no longer names them. If it is in use it stays
+  in use until you train a new one or roll back.
+- Nothing is sent anywhere while it runs. MediaPipe, which reads body poses, reports its use to Google
+  by default; that is blocked (see [PHASE_9A_4.md](PHASE_9A_4.md#privacy-and-data-integrity)).
 - Live camera frames are never saved, on Live or on Monitor. Monitor keeps a history of times and
   postures (who sat when, when the room was empty), never pictures, faces or body points. It names
   only people enrolled with consent, or whom you name. Unknown visitors stay anonymous and their

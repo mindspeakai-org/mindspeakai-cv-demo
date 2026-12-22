@@ -1,0 +1,983 @@
+{
+  "release_candidate": "9B",
+  "written_at": "2026-12-22T08:10:10+00:00",
+  "repositories": {
+    "parent": {
+      "commit": "4c61bbfcd89bb4842a040584d1825c660cf6df75",
+      "branch": "human-intelligence",
+      "uncommitted": {
+        "HOUSEHOLD_RECORDING_GUIDE.md": {
+          "what": "new",
+          "sha256": "984a60e7c347b94e4973621636e83692c861afa7c73092209daf7d05a9f469b3"
+        },
+        "HUMAN_INTELLIGENCE.md": {
+          "what": "changed",
+          "sha256": "232e48e587abea0f6bc5e7bd967ed5f97af7b8cc5c556e1213f20587f550776c"
+        },
+        "PERCEPTION.md": {
+          "what": "changed",
+          "sha256": "30be02bc51914a8789175870efc93c654f5368cb1e06feffe19b64fd12c93b3f"
+        },
+        "PHASE_9A.md": {
+          "what": "new",
+          "sha256": "404b61f3b19ad4190da128a061a22ec6c0880808615861f37dac26d0fdc3d38c"
+        },
+        "PHASE_9A_1.md": {
+          "what": "new",
+          "sha256": "a82c572e3d2a50074f2643d6791d6e45f09ecec7601ec0ad1b86eea47572446e"
+        },
+        "PHASE_9A_2.md": {
+          "what": "new",
+          "sha256": "7d2712c74b68a03fd10dc6e36bc56010c9d0db3f0bda06b5479ddca2c82cebe9"
+        },
+        "PHASE_9A_4.md": {
+          "what": "new",
+          "sha256": "2194e4505b87b89ef400d91046a8d6123776dfb41112970010a2ba3fab4cd575"
+        },
+        "PHASE_9B.md": {
+          "what": "new",
+          "sha256": "5c43e81fddf277c47f0ae615847c2fff5a89a1fc8a770179f3298f76fe6e5403"
+        },
+        "PILOT_DATA_COLLECTION_PLAN.md": {
+          "what": "new",
+          "sha256": "36a341df174005070602a483a9c3cdedbbb35a79a81b6e7fc69c6f454ec09244"
+        },
+        "PILOT_QUICKSTART.md": {
+          "what": "new",
+          "sha256": "d5860a3113cf7ebedc05a2a2746f670ad10698db173b5d86274aea5049365a7f"
+        },
+        "PILOT_TEST_CHECKLIST.md": {
+          "what": "new",
+          "sha256": "3577419be6022e79bfb6e642ed4fe798c50db8210cce59ef14ff5ce8b98feace"
+        },
+        "PLAN.md": {
+          "what": "changed",
+          "sha256": "89f8d5227d8fbe45bd30c2c8f6704b10afb8bcfa7c3a28cc461c936dca0de137"
+        },
+        "README.md": {
+          "what": "changed",
+          "sha256": "8f69f9d212d936c1be6c1b58380c84e8b42b1bf8141f2346a1d4cdd0bce6a4c4"
+        },
+        "check-first-run.cjs": {
+          "what": "new",
+          "sha256": "8fb1fda7f3e633845431f9e256fce507bba90caf6f6b2ed5f16f7d138138c482"
+        },
+        "check-monitor.cjs": {
+          "what": "new",
+          "sha256": "ebdf9f4c08abe37e2df5d039dec7b33054c6d79989e3cf24e02298fe11c60ed4"
+        },
+        "dev.py": {
+          "what": "new",
+          "sha256": "af277510555886af7c1e78cd67bbffbc7e272a68d93784d04315322a61917570"
+        },
+        "dev.sh": {
+          "what": "changed",
+          "sha256": "a7482787a244e500f31cf8fd53c0a02e536c5e179022e13c6ed0455f2931d12c"
+        },
+        "phone.sh": {
+          "what": "changed",
+          "sha256": "cb0e1cce584686fb320b22280e7020bce378940c4dc361d3bc997ed874eacf74"
+        },
+        "release.py": {
+          "what": "new",
+          "sha256": "6b29842eec6bceccaa9f9729d5123e998a33cd9075d007e7ed9eb8190f99723d"
+        },
+        "start.sh": {
+          "what": "new",
+          "sha256": "1406084ee7f23db089f26df743a4e0f0ea745ad4edb3ca1fd31297ef1c770b19"
+        }
+      }
+    },
+    "backend": {
+      "commit": "8e0708514f0749660a978a29cdbaa499817ca28e",
+      "branch": "human-intelligence",
+      "uncommitted": {
+        "README.md": {
+          "what": "changed",
+          "sha256": "d2cf92e492ad7da26a0ed3d9b93274df303a30dd68b10b6f121d112d80394fd9"
+        },
+        "scripts/monitor_scenarios.py": {
+          "what": "changed",
+          "sha256": "641a2dfee32c400b990b4d94b9d90fee9563bce62bb7da4ee396ac4cc093b20f"
+        },
+        "scripts/monitor_soak.py": {
+          "what": "changed",
+          "sha256": "7364da900d579f0eaa226f46744a30de8cb912a25dd285bbfc37dc3cb2c3cd56"
+        },
+        "src/demo_api/app.py": {
+          "what": "changed",
+          "sha256": "a551b4a8a78e705b48b4a51e9d4cf54b8b1988ac1a4b648509280eb6f3b58efb"
+        },
+        "src/demo_api/config.py": {
+          "what": "changed",
+          "sha256": "1a2c396484a2e1edff2775452393567d6dc871ed60cc84554159cca6a8f8fdea"
+        },
+        "src/demo_api/diagnostics.py": {
+          "what": "new",
+          "sha256": "8fc3191e03d37dd337b5e083c73e450a56130f48ad0119581b9ec89b172a4a76"
+        },
+        "src/demo_api/history.py": {
+          "what": "changed",
+          "sha256": "366703faad3b7e47e870660a563354e0711f91624295e428d091083b13df7fdd"
+        },
+        "src/demo_api/household.py": {
+          "what": "new",
+          "sha256": "c0a013b70e3d717eb8274581bc1be77dc1ef1fa724bf1980563a1aa61610d8e7"
+        },
+        "src/demo_api/monitor.py": {
+          "what": "changed",
+          "sha256": "70e4266348869f6ca4ea20894933c4d58d0f3db3692066d3d77fb5941a74857c"
+        },
+        "src/demo_api/phone.py": {
+          "what": "changed",
+          "sha256": "0ae3113f777d1d25dfc7a096cd5d8adf3579d6e3b4edf32b9b6ad842f5f8cd34"
+        },
+        "src/demo_api/processing.py": {
+          "what": "changed",
+          "sha256": "99721772bbfe559d047cd8730a7d72d7bcf7eb1db696ed24cb43280f8b31eaa7"
+        },
+        "src/demo_api/store.py": {
+          "what": "changed",
+          "sha256": "2d99d4d5944f837bb0821d824eb30307f67086affa154c84a693d6e46e5bd2a2"
+        },
+        "src/demo_api/visits.py": {
+          "what": "new",
+          "sha256": "546c0b835f7448c35117a281f9b907938cab6a16d0c574916d71399781c745f4"
+        },
+        "tests/conftest.py": {
+          "what": "changed",
+          "sha256": "725d3c2ee28369a063972887d2cb495ec226f37518081d2fba71582123ba98bb"
+        },
+        "tests/test_api.py": {
+          "what": "changed",
+          "sha256": "8c1a0a5948239ca925bca94c48a0be583754ee8a9e31aeb05c98ab7365bdfb38"
+        },
+        "tests/test_faces.py": {
+          "what": "changed",
+          "sha256": "4a5fab367e1961e3bcaf28a81ccb5c704e6d9cd908c5fddc9a5f3f135fa9bc38"
+        },
+        "tests/test_household.py": {
+          "what": "new",
+          "sha256": "2b4875d2a10d2f7c9aa8708fbd002ed2cd23454a836b36b6b1b8b8f1bb8f9360"
+        },
+        "tests/test_household_integrity.py": {
+          "what": "new",
+          "sha256": "ab4f4ee0cad3b18c7fc12df17d7a37203f6d31597c87b230d8f5eb58aad76c7a"
+        },
+        "tests/test_monitor.py": {
+          "what": "changed",
+          "sha256": "38520b5f0619959ba32267c01402112587adeaed251f208152c4eaacc1c20460"
+        },
+        "tests/test_monitor_history.py": {
+          "what": "changed",
+          "sha256": "e699e7f6f89cfc4abe6f53eddc225929d5d34d85f67481880c728b783bf3112d"
+        },
+        "tests/test_phone.py": {
+          "what": "changed",
+          "sha256": "44c5c7936362931516ba255f85d468fec8a9dfdfb7280777f1c37accf3b72685"
+        },
+        "tests/test_visits.py": {
+          "what": "new",
+          "sha256": "14ad7dd2339cd186507a7a8d09d08c6760374bbd91b253fd6a1aea331ff2efa8"
+        }
+      }
+    },
+    "frontend": {
+      "commit": "842474a989686ded64ddd21546094055e6407e88",
+      "branch": "human-intelligence",
+      "uncommitted": {
+        "README.md": {
+          "what": "changed",
+          "sha256": "a5ecc9ee0ff0f2ff38726f7832e7c34a5fe9603e62519559144439fad1393728"
+        },
+        "e2e/collect.spec.ts": {
+          "what": "new",
+          "sha256": "33fa76c2352e150fd04b8bfa141e3a075f173acaf1a5b88645798c58ecb5b0b8"
+        },
+        "e2e/monitor.spec.ts": {
+          "what": "changed",
+          "sha256": "d132a7d375f4adfe38099671e039005955ee0451a39c45a536551f58c3809cea"
+        },
+        "e2e/people.spec.ts": {
+          "what": "new",
+          "sha256": "b01f16eba48ffc4eab6abe3d9ae8a011f18d1642f93a369293c090605da9f86c"
+        },
+        "src/app/annotate/page.tsx": {
+          "what": "new",
+          "sha256": "0983f29dee11c8f6928ef9ec90f30d79dede6a287d42069cf522f7784696f559"
+        },
+        "src/app/check/page.tsx": {
+          "what": "new",
+          "sha256": "6d4e78d5d6a0781eaade0e78ec27e29dd20ee0eab7040771ac827c01287ca0c6"
+        },
+        "src/app/collect/page.tsx": {
+          "what": "new",
+          "sha256": "8788711d94d6010d898572ad4bcbf137f3a319c44bd7bd03d97892e5c79558f4"
+        },
+        "src/app/monitor/daily.tsx": {
+          "what": "changed",
+          "sha256": "c36055a65b0672fe89e6053f821518ee88dbc593fdb4db12fc353117c17a1f1d"
+        },
+        "src/app/monitor/identity.tsx": {
+          "what": "changed",
+          "sha256": "dba035d3c517801370a8966505dba462487a0e1d4bbddb8246be30198da5e3be"
+        },
+        "src/app/monitor/page.tsx": {
+          "what": "changed",
+          "sha256": "c0d1ebad498c6d4c49cc41f722f236bf654a6bb37c9c8f8c58137fa0d0eca8bc"
+        },
+        "src/app/monitor/people-here.tsx": {
+          "what": "changed",
+          "sha256": "d0f87a90a016116f1279e9ee70012bdbd39a2e18ccc25caab13ed717a7e77a2c"
+        },
+        "src/app/monitor/presence.tsx": {
+          "what": "new",
+          "sha256": "07ea4227125708536f76be88652721e21d88ef843e9f86bb11d9b73501e21beb"
+        },
+        "src/app/monitor/validation.tsx": {
+          "what": "new",
+          "sha256": "a51ab983a1cc041f836aafc913ca176cef631cfea05babccc1e414cf435952b4"
+        },
+        "src/app/page.tsx": {
+          "what": "changed",
+          "sha256": "73cbdbe459a60840353b4081bac38e808ffba6bee8b15bfda0c34db1ebc30fad"
+        },
+        "src/app/people/memory.tsx": {
+          "what": "new",
+          "sha256": "de00318298b98cf1134337daaa88824beb715613c8639a19753b67060f5d34c6"
+        },
+        "src/app/people/page.tsx": {
+          "what": "changed",
+          "sha256": "13779310a7f5ce3ee1f38a3594eb3db0b0a9edb5ded463fe32e5756fd9763969"
+        },
+        "src/app/train/page.tsx": {
+          "what": "changed",
+          "sha256": "5cbd9e786c6356480424f58e40711541606cbe24455bc3999111b6135205d1b3"
+        },
+        "src/components/detection-overlay.tsx": {
+          "what": "changed",
+          "sha256": "a61abccca76275008e44df6cd98fb76fcdf244425233490bd06697e85af1aab0"
+        },
+        "src/components/enrol-face.tsx": {
+          "what": "changed",
+          "sha256": "15f7498e6311e01fe909c7b3994ddd1f4c6487751b20a6ded9b2d75a64d6f7e9"
+        },
+        "src/components/gate.tsx": {
+          "what": "changed",
+          "sha256": "fa7fa3d1bee2728a92b69bb8191eea5adef407cd15447c3087b4d25d19c9618d"
+        },
+        "src/components/nav.tsx": {
+          "what": "changed",
+          "sha256": "b9b23c5472654ffe352ba955d68f1e90a199b053dbe656bc96f405df5ad8c26f"
+        },
+        "src/lib/api.ts": {
+          "what": "changed",
+          "sha256": "f6fe831bbb4a80f6ce221425cf1a1ce3dc232508c2a4af7534e8b8515b95115c"
+        },
+        "src/lib/diagnostics.test.ts": {
+          "what": "new",
+          "sha256": "e3ac662178f260a9e1a058fac95b68189e5366d941949c918785b1af576f013f"
+        },
+        "src/lib/diagnostics.ts": {
+          "what": "new",
+          "sha256": "d15cac041dd24aa830d7e18e25adce5345e5711349ca516776bdf271f53a346e"
+        },
+        "src/lib/household.test.ts": {
+          "what": "new",
+          "sha256": "12649d297fc0207399b02b241684dd777563074f2be6aea7af8c492b7d4bb6f2"
+        },
+        "src/lib/household.ts": {
+          "what": "new",
+          "sha256": "1d90d1e2a10c67d91dea89d8ba9b1753d4bc2ba6be3e755036993f7b755ac02a"
+        },
+        "src/lib/human.test.ts": {
+          "what": "changed",
+          "sha256": "91dd097934ba03061a995876079fc219591fd4e01adf214810bcc3d604cbf0b8"
+        },
+        "src/lib/human.ts": {
+          "what": "changed",
+          "sha256": "7cf46630a1cce7e5339ca57f213abe4dc44d407e65d6d2c7d1efb1032fd05f16"
+        },
+        "src/lib/photos.ts": {
+          "what": "new",
+          "sha256": "e50f14c8e28244003e17ff699f6bda8dc64f2ffbd906bc65884b669225715573"
+        },
+        "src/lib/scene.test.ts": {
+          "what": "changed",
+          "sha256": "e867aaf95bb36fa1e12f570201ac140be0bf59c5a57e1bc7b6dc09741bf9f123"
+        },
+        "src/lib/scene.ts": {
+          "what": "changed",
+          "sha256": "9c21f1cf5bd4016a12633b5c4c737988d548cd9df5f126931ade5d6c60a7c5ae"
+        },
+        "src/lib/use-monitor.ts": {
+          "what": "changed",
+          "sha256": "d6283d092d8a0136e211eac7c4ca4a001edabe523b5e11c2a728166d6d3381af"
+        },
+        "src/lib/validation.test.ts": {
+          "what": "new",
+          "sha256": "181bb0282d20771205d726777aa84c4171290e4f1c3f340569b6c7bf81d644dc"
+        },
+        "src/lib/validation.ts": {
+          "what": "new",
+          "sha256": "d1838e941ccf763e27060edf86e2703b59c10986d4170188d4f94b88fc18749e"
+        }
+      }
+    },
+    "pipeline": {
+      "commit": "4a81e63edb96daf4243a9eeb612c26913a38ecf2",
+      "branch": "human-intelligence",
+      "uncommitted": {
+        "README.md": {
+          "what": "changed",
+          "sha256": "62e7c7b88c1cd803034469d558e0ce0fbdc28201d184f9599027368ebae91ea3"
+        },
+        "evaluation/attribution.py": {
+          "what": "new",
+          "sha256": "f63c2984831a54ff8285fc13dacf17aaa191f93d515fd91bf1e50163f174d27c"
+        },
+        "evaluation/benchmark_9a2.py": {
+          "what": "new",
+          "sha256": "fcb02a2ad5dd325ada2380482b6140f0f103ebdc66a8682673dee14569bb7d0d"
+        },
+        "evaluation/detectors.py": {
+          "what": "new",
+          "sha256": "bf674a37987bf74407d3004f8fea4d017a517356b13e1c265ff7bd29689748f3"
+        },
+        "evaluation/experiments.py": {
+          "what": "new",
+          "sha256": "0ffd9c102e88aff969d9232ede7a63259d93a6cca7afe59249497379764f36bc"
+        },
+        "evaluation/human.py": {
+          "what": "changed",
+          "sha256": "a0be54871347ac5aee43671d248c4e2fa787f8887b943cd68994f71229c6d136"
+        },
+        "evaluation/human_speed.py": {
+          "what": "changed",
+          "sha256": "7f74385bc3b00e7c461d664dc5211cc03029eb4e0dbe4834b0b9203a657cf214"
+        },
+        "evaluation/plans/phase9a1-dev.json": {
+          "what": "new",
+          "sha256": "9601b46f93986bdccfa1ff257b098e526135fc3b91cf6dea6b0bdbfa71ba0fa9"
+        },
+        "evaluation/posture_learning.py": {
+          "what": "new",
+          "sha256": "6b65005b0874abba285aa49f036a04f2386f19ce9f0f79f9b0b9b0e5443bd506"
+        },
+        "evaluation/results/dev-aggregate=mean.json": {
+          "what": "new",
+          "sha256": "69e112dde79fbc794ce72c955b6c245c0cea3b02acb1daf9e219adbf14499364"
+        },
+        "evaluation/results/dev-angles.json": {
+          "what": "new",
+          "sha256": "8fe287733e14cea8b6e79a812edd57bba8cc6235fa35b0ac15d91953170c6e8b"
+        },
+        "evaluation/results/dev-baseline-limit10.json": {
+          "what": "new",
+          "sha256": "bb290620b4e7aa9cd9b7661ca4c6c0c733bd108d2e92170970a5bf6f5bd305f4"
+        },
+        "evaluation/results/dev-baseline-limit20.json": {
+          "what": "new",
+          "sha256": "843a52d6b4e853db88cc9256c9c627dec8cf964e795e72707ed1166cb58e012c"
+        },
+        "evaluation/results/dev-baseline.json": {
+          "what": "new",
+          "sha256": "0fcf5963ef36956cda0cb474c35998f00854012fc4e27578fbc47df25892de6b"
+        },
+        "evaluation/results/dev-clips1.log": {
+          "what": "new",
+          "sha256": "1718b17e534c3e0cafbc3d18a827dd0b59d083cb940ab98e472f220ceeb0c1c6"
+        },
+        "evaluation/results/dev-clips2.log": {
+          "what": "new",
+          "sha256": "f2640fb87182d97f575f98a4d1948541bbf20c818a338bb341287fd387b60ee7"
+        },
+        "evaluation/results/dev-clips3.log": {
+          "what": "new",
+          "sha256": "5ddb5e1a2ddd648f40488c98c28127f0c7559f542b5c955700e8cfd0bf5ea70f"
+        },
+        "evaluation/results/dev-clips4.log": {
+          "what": "new",
+          "sha256": "47276a04e106b200e4290d90ac3d9d3fd02ca90a26a3cb2e6c42a7bbe7639f21"
+        },
+        "evaluation/results/dev-cutoffs=extended.json": {
+          "what": "new",
+          "sha256": "d5fb3640c01d019ef1f4b7e5b765be18d7fa00c946dade2cf3f8f4e96b075b32"
+        },
+        "evaluation/results/dev-cutoffs=per_class.json": {
+          "what": "new",
+          "sha256": "24a5582073229c346e4cf1b7c86a9e2ed0116cd4f277e0913991f99d1850a235"
+        },
+        "evaluation/results/dev-handed=augment.json": {
+          "what": "new",
+          "sha256": "77b4353423f18788c591088de31f8a10235c8ab8e5fbef30c8f33fa936beea29"
+        },
+        "evaluation/results/dev-handed=canonical.json": {
+          "what": "new",
+          "sha256": "680ac88ecfd61ae4286e64c217cc9c68a21482104a97609c49b149796fd6a24e"
+        },
+        "evaluation/results/dev-motion_matcher_calibrated.json": {
+          "what": "new",
+          "sha256": "6d41fda637bee75252f369823c9e31939d12d8b94f5d5b3570935d28ecbff57d"
+        },
+        "evaluation/results/dev-novelty=class.json": {
+          "what": "new",
+          "sha256": "b36925c9a7f374c5aafedde162fe336751377e8bc0d900c408bcb2b6d1b49940"
+        },
+        "evaluation/results/dev-stgcn.json": {
+          "what": "new",
+          "sha256": "1f8a8a61bbbb156ee47e4048cdc4172c7d6de9fa878c924ceb6a1a07f8fa9dd3"
+        },
+        "evaluation/results/dev-stgcn_and_motion.json": {
+          "what": "new",
+          "sha256": "0204dd43edd6eb5555623da85a71c67d645b79381920c7cd4ed777709fc69fdf"
+        },
+        "evaluation/results/dev-streams.log": {
+          "what": "new",
+          "sha256": "39d5c967d991b4390dbb8a406546812614f386437740d6f937d2d61deda6069c"
+        },
+        "evaluation/results/dev-t1_matcher.json": {
+          "what": "new",
+          "sha256": "62c1ff7785e1c3011cd12b95273d24972c8a7eb8029817ef1757b31f1118ed75"
+        },
+        "evaluation/results/dev-t1_matcher_calibrated.json": {
+          "what": "new",
+          "sha256": "d01b3327052fb7c48d9c91cb53aa8ade7950784cff025bd9914137d98a855ee3"
+        },
+        "evaluation/results/dev-temporal.json": {
+          "what": "new",
+          "sha256": "d0c7f4212b19c48d4d9a72e0f1e230026000e3335e0d925ef6a05b77e6243a8e"
+        },
+        "evaluation/results/human.json": {
+          "what": "new",
+          "sha256": "79e035aa2bd92c92ef973d02859c66e5a5e2c19179b7dd5a8f10c899d37f9df3"
+        },
+        "evaluation/results/phase9a/baseline-dev.json": {
+          "what": "new",
+          "sha256": "8de822eaa20f1bfb8ffede08767afe64b04cc77b58ef9f2a72d54ba110c9fa63"
+        },
+        "evaluation/results/phase9a/baseline-dev.log": {
+          "what": "new",
+          "sha256": "3525a8b149644546928d3b30dd1908fd82653494af6f29c426650d6a41f56510"
+        },
+        "evaluation/results/phase9a/baseline-test.json": {
+          "what": "new",
+          "sha256": "dc75baecd80292ebd81e989fd3497075692c8ebd917002b1cb61c1d1833dcb61"
+        },
+        "evaluation/results/phase9a/baseline-test.log": {
+          "what": "new",
+          "sha256": "d52a42938aceb1019414cfd4c9f6a2c13ef03d22f80bd7efa69c8396c023bede"
+        },
+        "evaluation/results/phase9a/baseline-uptime.log": {
+          "what": "new",
+          "sha256": "76f2e3c3ba977f95ed4656446e366c9580618b2670f18785fc5eec494cdf1d37"
+        },
+        "evaluation/results/phase9a/final-dev-uptime.log": {
+          "what": "new",
+          "sha256": "45d7da2a4278c9eb41a80f5eb3b7ef9e1b5c18cb9b246e78cc8689c69c880be7"
+        },
+        "evaluation/results/phase9a/final-dev.json": {
+          "what": "new",
+          "sha256": "12e74a116ccd5639d74b8394d969192d3b41453d890c9c4916cfd8a7e0ac0e6f"
+        },
+        "evaluation/results/phase9a/final-dev.log": {
+          "what": "new",
+          "sha256": "ae2001e3089e6e2fe1f38646769d51acda09888fbf6689220323ceb779dc4fcb"
+        },
+        "evaluation/results/phase9a/final-test-uptime.log": {
+          "what": "new",
+          "sha256": "4f5180c7a8dc4059237e249523b318356a97af3c30df8fa1dddf643c50914f56"
+        },
+        "evaluation/results/phase9a/final-test.json": {
+          "what": "new",
+          "sha256": "3246984c4239a91ee8b5be51bd51dbc4136a0934b530f3dbd47504a7fdccfae6"
+        },
+        "evaluation/results/phase9a/final-test.log": {
+          "what": "new",
+          "sha256": "5969267acd986f884f1e2e0a685feb61fa6299491dac93e6efd3770b14d01b31"
+        },
+        "evaluation/results/phase9a/soak-1-before-fix.json": {
+          "what": "new",
+          "sha256": "9a8d21522c2e95139b2756db4419bf06605f9c10241581531856e9196967a520"
+        },
+        "evaluation/results/phase9a/soak-1-uptime.log": {
+          "what": "new",
+          "sha256": "0a0d1a406464486d50682e15b6c32f2f4161562f6f0d39253140fccf634077d2"
+        },
+        "evaluation/results/phase9a/soak-uptime.log": {
+          "what": "new",
+          "sha256": "79a4b339b670d4921cb4dde2a965e34c4cf4a408a3618f1a78369727b57c9542"
+        },
+        "evaluation/results/phase9a/soak.json": {
+          "what": "new",
+          "sha256": "f66f36613b56c238cba91d9889ca9a3cd193137b97874fcee3592ef2b03aabf3"
+        },
+        "evaluation/results/phase9a/speed-phase8-2.json": {
+          "what": "new",
+          "sha256": "f3388bb6b876fb0e021253f5c9438dec14c2f9e58bada7316eede2d13d86fc6f"
+        },
+        "evaluation/results/phase9a/speed-phase8-2.log": {
+          "what": "new",
+          "sha256": "cb4b80bbc4185c147c6a1522333da6b759e69a087b1cbcbdc15e851ae9e7a227"
+        },
+        "evaluation/results/phase9a/speed-phase8.json": {
+          "what": "new",
+          "sha256": "52c422fee2daa776e8cb81e70a51d81ab27c8c43e2cde6aff3a587c9aa1ad54a"
+        },
+        "evaluation/results/phase9a/speed-phase8.log": {
+          "what": "new",
+          "sha256": "44d57ebaf9f95e8aba2ec026f141530fc7af26e6932ff18e2fb15dc66d5cb978"
+        },
+        "evaluation/results/phase9a/speed-phase9a-2.json": {
+          "what": "new",
+          "sha256": "63401f285b02a67ea9d6e631ce877dd91a04bd2f44ead0688e135ff328ffb48c"
+        },
+        "evaluation/results/phase9a/speed-phase9a-2.log": {
+          "what": "new",
+          "sha256": "0190d9ffb512c0cd93c426ec37f27c65ed7f1ff9b6c6e9fbe6f1a96fa434219a"
+        },
+        "evaluation/results/phase9a/speed-phase9a.json": {
+          "what": "new",
+          "sha256": "07cce510dfe499eae7f7903c6d70f2de264c6457a16ecad948679c440661ba4f"
+        },
+        "evaluation/results/phase9a/speed-phase9a.log": {
+          "what": "new",
+          "sha256": "57660cdc19029b1c009204ab63dea7f801bef8f16d8bd4d7fd9cb4dacac93978"
+        },
+        "evaluation/results/phase9a/speed-uptime.log": {
+          "what": "new",
+          "sha256": "5b0709d28fda745b2eb1b9ddb6ed5a5c861dbc5160af53c3a13b9ed2aad68fc2"
+        },
+        "evaluation/results/phase9a1/attribution-a.json": {
+          "what": "new",
+          "sha256": "0a7fd866e18f6512bbd62c5960420a06aa7432f738cc612359db6509fe3e96d5"
+        },
+        "evaluation/results/phase9a1/attribution-c.json": {
+          "what": "new",
+          "sha256": "cec9416a893fd5e656e67289cf93d79b8e17b3f708e202262ec332659a32ddab"
+        },
+        "evaluation/results/phase9a1/comparison.json": {
+          "what": "new",
+          "sha256": "4216a9a9b304d0ede0fc4ff369ca8e55bebb182e7cb19887efd95375fcca89e9"
+        },
+        "evaluation/results/phase9a1/comparison.md": {
+          "what": "new",
+          "sha256": "cb819194c758e83185917cddb49b9c58a7c3df7b44e593facce761bd78929499"
+        },
+        "evaluation/results/phase9a1/det-g1.json": {
+          "what": "new",
+          "sha256": "de560a73a51d718cd7da4b8b78bceafddc847cc4e81f2e6a389cc4f23997d194"
+        },
+        "evaluation/results/phase9a1/det-g2.json": {
+          "what": "new",
+          "sha256": "f8e564bcdc392e23fd1dc6e2a51a28f3d57ce67217ae3e93e59149cc073dfe16"
+        },
+        "evaluation/results/phase9a1/det-g3.json": {
+          "what": "new",
+          "sha256": "edeb54db148114bbcad88157b225df07689103f51b485ea170553ddfb02de905"
+        },
+        "evaluation/results/phase9a1/dev-frozen.json": {
+          "what": "new",
+          "sha256": "7104416bc9e9234cb0a1782da9507814b9a0c0648c4698959e5ccd277e0e70aa"
+        },
+        "evaluation/results/phase9a1/dev-phase9a-today.json": {
+          "what": "new",
+          "sha256": "1a9b44df870ac6954304b38e3bc7fefd0d2dba786c99fb445695f24ac20c6254"
+        },
+        "evaluation/results/phase9a1/final-fresh-frozen.json": {
+          "what": "new",
+          "sha256": "bf4be3144790f4ae66c759137c7c43f0f0a06585b935a543ac02faa5deafc8d3"
+        },
+        "evaluation/results/phase9a1/final-fresh-phase9a.json": {
+          "what": "new",
+          "sha256": "58a0a8822f763c686a5fbc9a865563fbce49612bb11cde0490a809071c879741"
+        },
+        "evaluation/results/phase9a1/final-test-frozen.json": {
+          "what": "new",
+          "sha256": "57fe3abfde7e48ed0e1431e8d8f590ce51f3aec54063976fc5a604029fc75901"
+        },
+        "evaluation/results/phase9a1/final-uptime.log": {
+          "what": "new",
+          "sha256": "3a544f7a08e82f2371d5bfc33e5f9863461cf17f74f9481de79a12cab30e826f"
+        },
+        "evaluation/results/phase9a1/frozen-SHA256SUMS": {
+          "what": "new",
+          "sha256": "a1ed94fe3df8c04cb37340b6513f626a8a843611ded58f3a86b8de662b69d558"
+        },
+        "evaluation/results/phase9a1/learning-b7.json": {
+          "what": "new",
+          "sha256": "fe308999e963a388aa78335cda3b4652b969b5b0d32a3bda25f0361675a4b39b"
+        },
+        "evaluation/results/phase9a1/soak-uptime.log": {
+          "what": "new",
+          "sha256": "2dc6582124a6138145919caa5011df09bc7649b3a97adf126c903e9d3a4304f8"
+        },
+        "evaluation/results/phase9a1/soak.json": {
+          "what": "new",
+          "sha256": "7c73fde3aff6fa3ba3a5625baa59060dbe210b1d628f9c88c45982cfbe53cfeb"
+        },
+        "evaluation/results/phase9a1/soak.log": {
+          "what": "new",
+          "sha256": "d7e7288938f92ed593a7ddbe0f31b0befb2af4c3de1c8957800f0d7cfc5f1284"
+        },
+        "evaluation/results/phase9a1/speed-parts-frozen.json": {
+          "what": "new",
+          "sha256": "bd4298a33741daef3cb561d315c0570623b770d09ee8a0087bba67598607ed6b"
+        },
+        "evaluation/results/phase9a1/speed-parts-frozen.log": {
+          "what": "new",
+          "sha256": "bb384600c5ea0c52653427fbd4f49d97e025924a243ddac13c62b1ce2ceaf87b"
+        },
+        "evaluation/results/phase9a1/speed-parts-phase9a-config.json": {
+          "what": "new",
+          "sha256": "d4f91cd120be21ba78a2606faebfff20c77c83eec8a9752535bd62adb77e5c98"
+        },
+        "evaluation/results/phase9a1/speed-parts-phase9a-config.log": {
+          "what": "new",
+          "sha256": "dd096d60b5f98c0a0b6c3dc093d0402d5b0de7861f7edd56a429684cecead440"
+        },
+        "evaluation/results/phase9a1/speed-t4-uptime.log": {
+          "what": "new",
+          "sha256": "d272c35bab86152ea96d1b75094b2af7a18b86615a1ebf66a7ac75732afaead7"
+        },
+        "evaluation/results/phase9a1/speed-t4.json": {
+          "what": "new",
+          "sha256": "0fbaba2049e3479988b83d493c5cdba7612d5fff59b279f83909a0f8d555e415"
+        },
+        "evaluation/results/phase9a1/speed-t4.log": {
+          "what": "new",
+          "sha256": "9acfda224df34beb055366bb1583d867af3eb6d3c2375728e1c460ee03177dea"
+        },
+        "evaluation/results/phase9a1/speed-uptime.log": {
+          "what": "new",
+          "sha256": "b49a5efb7d0c8e7bc2993837d0b056ff62df0f286da311b831637f9fd15ac802"
+        },
+        "evaluation/results/phase9a1/speed.json": {
+          "what": "new",
+          "sha256": "13d369bccd960eaeee1775b023f74f9292e07575b63651da8ce0bae1ff8b5266"
+        },
+        "evaluation/results/phase9a1/speed.log": {
+          "what": "new",
+          "sha256": "f24d2197c0ec4d56d70c51ccbc5898f855a44e547aedf9f620d9db5815d7c134"
+        },
+        "evaluation/results/phase9a2/bench-accuracy-dev.json": {
+          "what": "new",
+          "sha256": "d6ddc7c7ab66021f11185e9a711f474535e2ee3873486b501c827001f5faabe0"
+        },
+        "evaluation/results/phase9a2/bench-speed-clean.json": {
+          "what": "new",
+          "sha256": "025cb8c452eabc7a287e77ee08d1a16823a5760fbd58e6b5b7356ab6c37370e6"
+        },
+        "evaluation/results/phase9a2/e2e-t1-validation.json": {
+          "what": "new",
+          "sha256": "d3b0e3a59e675c6b5404e211b3815785ddfc45e934abb7088603d43deb24f852"
+        },
+        "evaluation/results/phase9a2/posture-train-dev.json": {
+          "what": "new",
+          "sha256": "ca01321cd989af5175caeeea8d3ce0f03b2774fb42cc359d4642e54c8e1cf450"
+        },
+        "evaluation/results/stgcn-embed.log": {
+          "what": "new",
+          "sha256": "2db55fb3ad5c41425f5e3726557eab488eea6f7bba13f27a112eae2e861a0c7e"
+        },
+        "evaluation/results/streams-dev-aggregate=mean-full.json": {
+          "what": "new",
+          "sha256": "f3cfa8c5601350c4790d5a6b35741aaa320ba6cf9738dcaf45bf98d5d3893d7e"
+        },
+        "evaluation/results/streams-dev-angles-full.json": {
+          "what": "new",
+          "sha256": "1234a35a30d66151236b52eca7111d83b27a3a0dd7ac529bbd69d16d11735c53"
+        },
+        "evaluation/results/streams-dev-baseline-full.json": {
+          "what": "new",
+          "sha256": "5a4294fbaf81fe0572f0ae77275cead51d7cdb8afa785310490dc3dd1b7c0759"
+        },
+        "evaluation/results/streams-dev-cutoffs=extended-full.json": {
+          "what": "new",
+          "sha256": "26690ca4319257a6ac31809d5885ec54198e9d4ab529e6c9ac07c176cf376df5"
+        },
+        "evaluation/results/streams-dev-cutoffs=per_class-full.json": {
+          "what": "new",
+          "sha256": "68781637b0def51f44d64b4b84d3a387ac43b2db76c451c9cffb62c48f315db6"
+        },
+        "evaluation/results/streams-dev-handed=augment-full.json": {
+          "what": "new",
+          "sha256": "27f97ec3e00fa977c920c9e8007af5364d40cad0a19c359c5b18afbd8ac99984"
+        },
+        "evaluation/results/streams-dev-handed=canonical-full.json": {
+          "what": "new",
+          "sha256": "a00be86f94015c1711bd2782e53254c244db1f99a9e67e7a7f50144324209622"
+        },
+        "evaluation/results/streams-dev-novelty=class-full.json": {
+          "what": "new",
+          "sha256": "d78d36ec4ab645631d43414e2d754f41f9eeb2d602b0a858d9383655f0d73be7"
+        },
+        "evaluation/results/streams-dev-temporal-full.json": {
+          "what": "new",
+          "sha256": "36faf4361dd5baf892a56364b53d9e475e8c460aea1c76558219462f141cd86c"
+        },
+        "pyproject.toml": {
+          "what": "changed",
+          "sha256": "c6d0c726a8ae44384ce62efd129f0ca1d1dfd03e915228aa6861e3df831308c3"
+        },
+        "src/cvpipeline/annotations.py": {
+          "what": "new",
+          "sha256": "21444f0d956efe95ec31c1876b96d183d5c6c5b781df3153fb365847890b0d34"
+        },
+        "src/cvpipeline/appearance.py": {
+          "what": "new",
+          "sha256": "b35e95c5a9d8a85878bfd7c803d6c2875c738b78d1c00b26b65d098caa0ee61f"
+        },
+        "src/cvpipeline/data/posture_model.json": {
+          "what": "new",
+          "sha256": "9644b66be0994fd964905e506211d5b6f5820cc83ff488f3b949f019938ad18b"
+        },
+        "src/cvpipeline/dataset.py": {
+          "what": "new",
+          "sha256": "f1d901ec41b1393703587ab0bc9021baa00baea1a726919d18f385d57235c16e"
+        },
+        "src/cvpipeline/device.py": {
+          "what": "changed",
+          "sha256": "f3d7f2dd513017967a2a605f31c6e36d0061d03bbbc9ce134d624264fe18efe6"
+        },
+        "src/cvpipeline/doctor.py": {
+          "what": "new",
+          "sha256": "68019f0474818f2a89bc3804576589e766a7305f55957766c742ebef26681214"
+        },
+        "src/cvpipeline/extract.py": {
+          "what": "changed",
+          "sha256": "cf4f3dfe697facdb4008506bd521046a88ecd8c97217e2503df54f34b6208573"
+        },
+        "src/cvpipeline/faces.py": {
+          "what": "changed",
+          "sha256": "451ca379dac4184da3b103de475f8eafe45c41d9197b9eab351d42c6e7275460"
+        },
+        "src/cvpipeline/gles.py": {
+          "what": "new",
+          "sha256": "381c6ff21cebbd03c5c9dea13c33970b79aabbdc84396350bf3f2f2da1b62eb8"
+        },
+        "src/cvpipeline/household_eval.py": {
+          "what": "new",
+          "sha256": "2e6c78ebd0463525885eb39dbe4674fc961834535c93cf5cee8cb785020a23e6"
+        },
+        "src/cvpipeline/models.py": {
+          "what": "changed",
+          "sha256": "40e4430e7ff75d62b8f5baa21ab73ccd933d272d2caf09ff47b3a6392fa9f17a"
+        },
+        "src/cvpipeline/network.py": {
+          "what": "new",
+          "sha256": "44cad6ce55116ab3385a4f54c25db07db6b37786eaae350935983f4c892d7d8a"
+        },
+        "src/cvpipeline/pose.py": {
+          "what": "changed",
+          "sha256": "d70e5b72d9c246cd6b13d1b1925c292add2e1454d717c44981cd19ca4021f2a2"
+        },
+        "src/cvpipeline/posture.py": {
+          "what": "changed",
+          "sha256": "4da4806392f971ab8ec82ca7d115c2348e03f57b91331b5fd946f87816f5fe1b"
+        },
+        "src/cvpipeline/posture_model.py": {
+          "what": "new",
+          "sha256": "a42e990e757cab3e76d254c36d1ff3eb5ee80fd97fe24ad84fdd891bd537243f"
+        },
+        "src/cvpipeline/posture_train.py": {
+          "what": "new",
+          "sha256": "763c831162da128e1d84a38f4150783ddf1c1f156fea45ab1e3f5fe6a59b052f"
+        },
+        "src/cvpipeline/room.py": {
+          "what": "changed",
+          "sha256": "13c2fa7312fdca53d30a2fd8cad568ebd7e4db5e453c7b4dd085394b93d0dcc6"
+        },
+        "src/cvpipeline/scenarios.py": {
+          "what": "new",
+          "sha256": "72ed73f55ed741b3cbf34b0a8f4f8323d3de18245fca8fafa9680727a8ce45b6"
+        },
+        "src/cvpipeline/scene.py": {
+          "what": "changed",
+          "sha256": "2a67840eb3a2f857a091ee88d49c24ce725e34b3e6b234ad2beaf8acd69ca24e"
+        },
+        "src/cvpipeline/tracking.py": {
+          "what": "changed",
+          "sha256": "b638d26d1cc4e74ab666b4f3acea4e33ca037659731e762aa1e58a54d84f185a"
+        },
+        "src/cvpipeline/video.py": {
+          "what": "changed",
+          "sha256": "cc690c259e96057c4aae24ecc4fefd8bbe98556d8f4b71a61b312fe490a2cab5"
+        },
+        "tests/human.py": {
+          "what": "changed",
+          "sha256": "d5f73f479f729c977370a4582175ddad5083848826188e24312ca73bef91ed7a"
+        },
+        "tests/test_continuous.py": {
+          "what": "new",
+          "sha256": "27204dc167b52977acad71287423bcebc1dd5b43ed3efa66e4f9074829724d31"
+        },
+        "tests/test_gles.py": {
+          "what": "new",
+          "sha256": "91c0deb9c20ecf36843a80edebc3ffa1331590c72ddda5996d8ee8de4d75573d"
+        },
+        "tests/test_identity.py": {
+          "what": "changed",
+          "sha256": "b1b25eb24ac6d2247c894c13494e351cd100361b2045233018d540dcf8aba4f2"
+        },
+        "tests/test_network.py": {
+          "what": "new",
+          "sha256": "e386a2f5f07da87de818b6568a493b8c0fbd85d1f5ca46e9491b92380ec37839"
+        },
+        "tests/test_own_labels.py": {
+          "what": "new",
+          "sha256": "587fe0b00e9f4b5c2bedae58f37cc60826f0c58f090e4ba81430e2b2e110904f"
+        },
+        "tests/test_phase9a2.py": {
+          "what": "new",
+          "sha256": "0fcb013194c5f70b34ff78f122740d9af234428d15c732faed8a991b247b5d39"
+        },
+        "tests/test_phase9a4.py": {
+          "what": "new",
+          "sha256": "6f4a4083e2901bf77e94efbd3d29695d67ea44a3bd46451d3a92110c2ab40a86"
+        },
+        "tests/test_pose.py": {
+          "what": "changed",
+          "sha256": "cbe73b80a4292b9cf1ae544cda0cc2be842fe71c5090bc86ead47e872b24a442"
+        },
+        "tests/test_posture.py": {
+          "what": "changed",
+          "sha256": "bbe02b0e8a51be9c3b47276572708832c4aff5aa80c0ed359823f81c0ed4a967"
+        },
+        "tests/test_posture_model.py": {
+          "what": "new",
+          "sha256": "5eac7a9a4b7b3d0064b26b37119241604621d66292f5bbeeda8819eb0146ad35"
+        },
+        "tests/test_room.py": {
+          "what": "changed",
+          "sha256": "e8f20e7da7996fff4e0433b0bea13f33a383c24a843d0c528e214e228627bac9"
+        },
+        "tests/test_scene.py": {
+          "what": "changed",
+          "sha256": "13e846b8bb0e5d57733e0b5c1faf1fae3effd87c24ee78a0f6b959f1470865c4"
+        },
+        "tests/test_video.py": {
+          "what": "changed",
+          "sha256": "40f33d75c26dc7a7d274c0976925c743db5c4009154d74529e29d14fd259e4ec"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "python_packages": {
+      "python": "3.12.13",
+      "demo-api": "0.1.0",
+      "cvpipeline": "0.1.0",
+      "fastapi": "0.168.1",
+      "uvicorn": "0.58.0",
+      "opencv-python-headless": "5.1.0.95",
+      "mediapipe": "1.4.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0"
+    },
+    "node": "v22.23.2",
+    "pnpm": "10.33.0",
+    "ffmpeg": "4.4.2-0ubuntu0.22.04.1",
+    "dashboard_packages": {
+      "next": "16.5.2",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "swr": "^2.5.1"
+    },
+    "lock_files": {
+      "backend/uv.lock": "c918de54acd46ba0b10980ac28a5e0ee15c689af37333e25264529622f341c13",
+      "pipeline/uv.lock": "95266b52b951fcab395a92750877c3c2857ddc0d95f3dfc58a399f649c1fe19a",
+      "frontend/pnpm-lock.yaml": "b0f23325cd65e6afab5fb05618fc548f8c5d13d6bb2b82bf1e223af7e12af9d4"
+    }
+  },
+  "models": {
+    "dfine_n": {
+      "file": "dfine_n.onnx",
+      "source": "https://huggingface.co/onnx-community/dfine-nano-coco-ONNX/resolve/89df95b0e8575ff9879f13351bafe69bbe8e6823/onnx/model.onnx",
+      "sha256": "f7febe9695cd6f71120abbeb0642d3d6b6c6bcc36f0ba1d79b66d302b5860814",
+      "here_and_matches": true
+    },
+    "pose": {
+      "file": "pose_landmarker_full.task",
+      "source": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",
+      "sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+      "here_and_matches": true
+    },
+    "face_detector": {
+      "file": "face_detection_yunet_2023mar.onnx",
+      "source": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "here_and_matches": true
+    },
+    "face_embedder": {
+      "file": "face_recognition_sface_2021dec.onnx",
+      "source": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/face_recognition_sface_2021dec.onnx",
+      "sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+      "here_and_matches": true
+    },
+    "posture (shipped)": {
+      "sha256": "9644b66be0994fd964905e506211d5b6f5820cc83ff488f3b949f019938ad18b"
+    }
+  },
+  "configuration": {
+    "detector": "dfine_n",
+    "detector_thresholds": {
+      "person": 0.55,
+      "weak_person": 0.25
+    },
+    "detector_schedule": "always",
+    "pose_every_seconds": {
+      "fast": 0.2,
+      "slow": 0.5
+    },
+    "names_from_faces": {
+      "looks_needed": 3,
+      "least_likeness": 0.4,
+      "a_stranger_is_below": 0.3,
+      "least_face_width": 24,
+      "seconds_missing_before_a_name_ends": 2.0
+    },
+    "probably_from_clothes": {
+      "least_likeness": {
+        "elsewhere": 0.93,
+        "same_track": 0.75
+      },
+      "seconds_since_known": 15.0,
+      "seconds_believed": 120.0
+    },
+    "history_days": 30,
+    "longest_recording_seconds": 600,
+    "least_free_disk_gb": 2.0,
+    "settings_that_change_it": [
+      "MONITOR_DETECTOR_SCHEDULE",
+      "CVPIPELINE_GLES",
+      "CVPIPELINE_MODELS",
+      "DEMO_DATA_DIR",
+      "DEMO_ORIGINS"
+    ]
+  },
+  "database_schema_version": 1,
+  "evaluation": {
+    "scenarios": 20,
+    "hours_between_sittings": 2.0,
+    "test_footage": "recorded for testing only; a model that learned from it, from its session, or from footage since deleted is refused",
+    "a_new_model_must": "pass every check in posture_train.evaluate_promotion_gates, including doing no worse than the active model",
+    "used_up": [
+      "CAUCAFall",
+      "Phase 9A held-out set (CAVIAR and GMDCSA24 subjects 3, 4)"
+    ],
+    "never_opened": [
+      "stage8-holdout",
+      "stage9-holdout"
+    ]
+  },
+  "hardware": {
+    "system": "Linux x86_64",
+    "wsl": true,
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "cores": 12,
+    "memory_gb": 5.8,
+    "free_disk_gb": 6.5,
+    "opencv_threads": 12
+  }
+}

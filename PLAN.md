@@ -167,14 +167,118 @@ they have held it, and a history the owner can correct. Details, measurements an
 - [x] Monitor page: people, timeline, history and today's totals
 - [x] Repeatable evaluation of tracking, postures, timers and identity on labelled footage
 - [ ] Doorway arrivals on real footage (built, experimental, tested only in simulation)
-- [ ] Walking that is a step or two, and people standing with hidden legs (read as walking)
+- [ ] Walking that is a step or two, and people standing with hidden legs (improved in Phase 9A)
 - [ ] Postures for waist-up views, people at tables, bending forward, and lying under covers
-- [ ] Faces in monitoring evaluated with enrolled people (tested so far with scripted faces only)
-- [ ] False tracks on things that look like people (clothes on a door)
-- [ ] Recognising someone again after they leave (appearance), across cameras
+  (people at tables and bending added in Phase 9A; waist-up and under covers still unknown)
+- [ ] Faces in monitoring evaluated with enrolled people (Phase 9B: two research volunteers so far)
+- [x] False tracks on things that look like people (clothes on a door): Phase 9A, mostly
+- [x] Recognising someone again after they leave: by face, in Phase 9B
+- [ ] The same across cameras
 - [ ] Measure on our own rooms with a real camera, and on the hardware
 
 *Done when it follows a household's people through a day with correct totals, on the hardware.*
+
+### Phase 9A: Reliable human perception and tracking
+Measure how reliable following people is, fix what the failures point to, and make it testable
+live. Measurements, decisions and the acceptance status are in [PHASE_9A.md](PHASE_9A.md).
+
+- [x] Development and held-out footage split before any change; baseline on both
+- [x] Detection, counted boxes, person presence, identity switches, fragmentation, posture
+  (with unknown and nobody-shown shares and coverage), speed, CPU and memory measured
+- [x] Things that look like people are candidates until they move, change or are detected
+  confidently; their history is held back, then kept or dropped
+- [x] Walking measured from both sides of the box and changes of scale; standing and walking
+  treated as one upright posture while they alternate
+- [x] Bending; sitting with the legs hidden at a table; a confidence and a reason for each posture
+- [x] Validation mode on the Monitor page: uncounted boxes, how sure each posture is, answer
+  rate, round-trip times, tracker notes, a downloadable log
+- [x] Continuous-operation test and 30 minutes through the real server
+- [ ] Meet the accuracy targets (precision 95%, recall 90%, posture macro F1 85%): not met
+- [ ] Bending measured on labelled footage
+- [ ] Measure with a real camera in our own rooms, and on the device
+
+*Done when the targets in PHASE_9A.md are met on held-out footage and a real room. Phase 9B
+comes after.*
+
+### Phase 9A.1: Perception accuracy
+Find where accuracy is lost, compare better detectors and learned posture, and keep what measures
+best. Results, experiments and the acceptance status are in [PHASE_9A_1.md](PHASE_9A_1.md).
+
+- [x] Attribution: every labelled second charged to the stage that lost it (detector,
+  threshold, verification, tracker, pose, unknown, smoothing, classification)
+- [x] Ten detectors benchmarked on identical frames; D-FINE-N at 512 replaces YOLOX-Tiny
+- [x] Still people counted by their face; a size change counts only if held; lying people's
+  body points read turned
+- [x] Learned posture (random forest, validated by person) where the rules say unknown
+- [x] Walking threshold set from measured walking speeds; camera pans measured in full
+- [x] A track back at once but elsewhere after vanishing beside someone starts a new segment
+- [x] Experiment harness with ablations; fresh final test (CAUCAFall); frozen before testing
+- [x] MediaPipe's library found without any path set; `cvdoctor` for missing dependencies
+- [x] Scoring of labelled footage of our own (`--split own`), bending included
+- [ ] Meet the accuracy targets (recall 90%, posture macro F1 85%, lying F1 80%): not met. On
+  the fresh test, recall 0.737 → 0.827, macro F1 0.513 → 0.572, lying F1 0.460 → 0.575
+- [ ] 10 frames a second with two people: 8.6 on the development laptop (Phase 9A: 14), as
+  D-FINE-N costs 20 ms a frame more; try detecting on every other frame, or measure on the device
+- [ ] Record and label our own rooms, as listed in PHASE_9A_1.md, and retrain on them
+- [ ] Bending measured on labelled footage
+- [ ] Measure with a real camera in our own rooms, and on the device
+
+*Done when the targets are met on footage of our own rooms, held out by person. Phase 9B comes
+after.*
+
+### Phase 9A.2: Real-world data collection, household adaptation and performance
+Practical local-first collection, annotation, dataset integrity, versioned posture training and
+scheduling optimisations. Results and acceptance status are in [PHASE_9A_2.md](PHASE_9A_2.md);
+non-technical recording steps are in [HOUSEHOLD_RECORDING_GUIDE.md](HOUSEHOLD_RECORDING_GUIDE.md).
+
+- [x] Guided 20-scenario data collection studio (`/collect`), video upload, quality checks,
+  rooms setup, and coverage/readiness dashboard
+- [x] Human-in-the-loop video annotation studio (`/annotate`) with frame stepping, playback
+  speed, keyboard shortcuts, bbox drawing, split/merge, provenance separation and SQLite persistence
+- [x] Versioned dataset manifest, SHA-256 duplicate detection, reproducible participant/session
+  splitting with locked `test_sealed`, leakage checks, local zip export/import and deletion impact
+- [x] Enhanced v2 posture features, grouped-CV comparison (`rf_v1`, `rf_v2`, `extratrees_v2`,
+  `hgb_v2`), temperature calibration, regression gates, versioned registry and rollback
+- [x] Detector scheduling (`always`, `every_2`, `every_3`, `motion`, `uncertainty`, `adaptive`)
+  with fresh-only observation integrity; `uncertainty` reached 16.18 FPS with two people in the
+  benchmark against 8.38, but no faster in the running program (10.74 against 10.65), so it stays off
+- [x] 7-step Household Workflow readiness card on Overview (`/`)
+- [ ] Collect and label real household recordings using the guided studio
+- [ ] Meet recognition targets on a sealed household final evaluation split (NOT EVALUATED yet)
+
+### Phase 9A.4: Prototype freeze and pilot readiness
+One command to start it, the whole first run made to work, and what was found on the way. Evidence
+and what is still unproven are in [PHASE_9A_4.md](PHASE_9A_4.md).
+
+- [x] `./start.sh`: installs, checks, builds, runs, restarts what stops, and stops cleanly
+- [x] The first run, from an empty computer to monitoring with one's own model, walked in a real browser
+- [x] Testing a model on kept-back footage; deleting someone deletes their household footage
+- [x] Nothing leaves the computer: MediaPipe's reports to Google are blocked
+- [x] Names no longer pass to whoever comes next, except where nothing seen could tell
+- [x] Restart after a kill, and failing clearly when parts are missing
+- [ ] A 60-minute run in one session (stopped after 18.5 minutes, when 9B took priority)
+- [x] Pilot documents, a report to send for help, and a release candidate manifest
+- [ ] Try it with a real camera in a real room ([PILOT_TEST_CHECKLIST.md](PILOT_TEST_CHECKLIST.md))
+
+### Phase 9A.5: Household data and validation
+- [ ] Record and label the pilot ([PILOT_DATA_COLLECTION_PLAN.md](PILOT_DATA_COLLECTION_PLAN.md))
+- [ ] Train on it, and test on another day's footage
+- [ ] Bending, and lying under a blanket: the weakest postures so far
+
+### Phase 9B: Recognising people and remembering them
+Names across a room, arrivals and departures, and a history for each person. How to demonstrate it,
+what was shown and what is unproven are in [PHASE_9B.md](PHASE_9B.md).
+
+- [x] Enrolling from several angles, from the camera, photos or a video; adding to it; removing it
+- [x] Faces compared from 24 pixels wide, several looks together; before, faces across a room were ignored
+- [x] Names withdrawn when people cross; clothes only ever say *probably*, and are never saved
+- [x] Who is present, how sure, time in the room, arrivals and departures, on the Monitor page
+- [x] A history for each person: first and last seen, visits, time in each posture, sessions
+- [x] The scenario from start to finish in the real program, with recorded footage of two people
+- [ ] Two enrolled people together, crossing, with a real camera
+- [ ] People who look alike, and more than two people enrolled
+
+*Done when the demonstration in PHASE_9B.md works in a real room with no name on the wrong person.*
 
 ## Recording rules
 
