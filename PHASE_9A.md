@@ -275,7 +275,7 @@ rule, and is reported rather than tuned away.
 On the Monitor page (`/monitor`), with a camera or a video file:
 
 - **On the picture**: boxes with track numbers, skeletons, the current posture with its
-  duration, and (with *Show confidence*) how sure each posture is. Candidates are drawn grey and
+  duration, and (with *Confidence and diagnostics*) how sure each posture is. Candidates are drawn grey and
   dotted, "#12 not counted yet"; *Uncounted boxes* hides them.
 - **Validation details**, a panel under the people: the effective answer rate over the last 5
   seconds; round trip median and 95th percentile over the last 100 answers; the backend's

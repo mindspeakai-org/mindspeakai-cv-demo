@@ -28,7 +28,10 @@ annotation tool, dataset integrity controls, posture training pipeline and sched
 are in [PHASE_9A_2.md](PHASE_9A_2.md) and [HOUSEHOLD_RECORDING_GUIDE.md](HOUSEHOLD_RECORDING_GUIDE.md).
 What was checked before the first pilot in a real room, and what is still unproven, is in
 [PHASE_9A_4.md](PHASE_9A_4.md). How it recognises people again and remembers them, with a 10-minute
-demonstration to try, is in [PHASE_9B.md](PHASE_9B.md).
+demonstration to try, is in [PHASE_9B.md](PHASE_9B.md). It also says what people do with the things
+around them, such as picking up a bottle and drinking, and why it thinks so: what was shown is in
+[PHASE_9C.md](PHASE_9C.md), how it works in [ACTION_RECOGNITION.md](ACTION_RECOGNITION.md), and how to
+demonstrate it in [ACTION_DEMO_GUIDE.md](ACTION_DEMO_GUIDE.md).
 It is a working prototype, not yet accurate enough to depend on.
 
 ## How it works
@@ -169,10 +172,12 @@ Clips from one sitting make it look better than it is.
 draws a box round every person, household object and pet it sees, gives each person a number,
 and shows their posture and for how long, whether the room is occupied, a timeline, and today's
 totals for each person. People with an enrolled face are named, and named again when they come back;
-you can name anyone else, or correct a name, from their card. **Who is present** shows who is here
+you can name anyone else, or correct a name, from their card. Bottles, cups, phones and furniture get a
+number too, and it says who reaches for, picks up, holds, appears to drink from or puts down which, with
+the reasons under **Why**. **Who is present** shows who is here
 and who came and went; **History** on the People page shows what is remembered of someone. It can watch a video file instead of the camera; what it sees in
 a video is kept apart from the household's history. The first start downloads the detector
-(20 MB), and the first person the pose model (9 MB).
+(20 MB), the pose model (9 MB) and the hand model (8 MB).
 
 ### If something goes wrong
 
@@ -252,8 +257,9 @@ The bundle holds names and face measurements: treat it as personal data.
   in use until you train a new one or roll back.
 - Nothing is sent anywhere while it runs. MediaPipe, which reads body poses, reports its use to Google
   by default; that is blocked (see [PHASE_9A_4.md](PHASE_9A_4.md#privacy-and-data-integrity)).
-- Live camera frames are never saved, on Live or on Monitor. Monitor keeps a history of times and
-  postures (who sat when, when the room was empty), never pictures, faces or body points. It names
+- Live camera frames are never saved, on Live or on Monitor. Monitor keeps a history of times,
+  postures and actions (who sat when, who drank from a cup, when the room was empty), never pictures,
+  faces or body points. It names
   only people enrolled with consent, or whom you name. Unknown visitors stay anonymous and their
   faces are not kept. History is deleted after 30 days, with the person, or from the Monitor page.
 - Face recognition here is for convenience, not security: a photo can fool it.

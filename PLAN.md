@@ -141,8 +141,8 @@ it. Details, measurements and decisions are in [PERCEPTION.md](PERCEPTION.md).
 - [x] Measured on public household footage and on this computer
 - [x] Follow each person from frame to frame (Phase 8)
 - [x] Body points for everyone in view, from the people already found (Phase 8)
-- [ ] Follow and remember objects
-- [ ] Who is holding or using what, and where things are in the room
+- [x] Follow objects within a session, and who is holding or using what (Phase 9C)
+- [ ] Remember objects between sessions, and where things are in the room
 - [ ] Measure on the chosen hardware and on our own rooms, with a real camera
 - [ ] More than one camera
 
@@ -279,6 +279,26 @@ what was shown and what is unproven are in [PHASE_9B.md](PHASE_9B.md).
 - [ ] People who look alike, and more than two people enrolled
 
 *Done when the demonstration in PHASE_9B.md works in a real room with no name on the wrong person.*
+
+### Phase 9C: What people do with things
+Who reaches for, picks up, holds, carries, appears to drink from and puts down what, live and with
+reasons. What was shown is in [PHASE_9C.md](PHASE_9C.md), how it works in
+[ACTION_RECOGNITION.md](ACTION_RECOGNITION.md), and how to demonstrate it in
+[ACTION_DEMO_GUIDE.md](ACTION_DEMO_GUIDE.md).
+
+- [x] Things followed with a number for the session, and what was seen kept apart from what is only thought
+- [x] Fingers read only when a hand is near something, and only for the person whose hand it is
+- [x] Reaching, picking up, holding, carrying, drinking-like movement, putting down, letting go
+- [x] Phones, books, laptops, waving, hand to the face, mouth or head
+- [x] Actions and their reasons on the picture, on cards, in the timeline and in the history
+- [x] Holding, drinking and reaching recognised on real video, through the real page
+- [ ] Record the eight clips in ACTION_DEMO_GUIDE.md, and the whole demonstration on real video
+- [ ] Picking up, carrying and putting down shown clearly on real video
+- [ ] A detector taught the household's bottles, cups and phones: not finding them is the main limit
+- [ ] 10 frames a second with two people (9 to 9.7 now, 5 to 5.6 on battery)
+- [ ] Combing, brushing teeth and own activities on the Monitor page, once there is a model for them
+
+*Done when the demonstration in ACTION_DEMO_GUIDE.md works in a real room, from walking in to leaving.*
 
 ## Recording rules
 
