@@ -1,8 +1,12 @@
 #!/bin/sh
-# Start the backend and dashboard together. Ctrl+C stops both.
-cd "$(dirname "$0")" || exit 1
-trap 'trap - INT TERM EXIT; kill 0' INT TERM EXIT
-
-(cd backend && exec uv run uvicorn demo_api.app:create_app --factory --host 127.0.0.1 --port 8000) &
-(cd frontend && pnpm install --silent && exec pnpm dev) &
-wait
+# For working on the code: like start.sh, but changes show as they are made.
+set -eu
+export NEXT_TELEMETRY_DISABLED=1
+cd "$(dirname "$0")"
+case "${1:-}" in
+  ""|--check) ;;
+  *) echo "Usage: ./dev.sh [--check]" >&2; exit 2 ;;
+esac
+(cd backend && uv sync --frozen)
+(cd frontend && npm_config_update_notifier=false pnpm install --frozen-lockfile)
+exec backend/.venv/bin/python dev.py "$@"
