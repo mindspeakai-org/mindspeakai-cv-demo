@@ -31,7 +31,11 @@ What was checked before the first pilot in a real room, and what is still unprov
 demonstration to try, is in [PHASE_9B.md](PHASE_9B.md). It also says what people do with the things
 around them, such as picking up a bottle and drinking, and why it thinks so: what was shown is in
 [PHASE_9C.md](PHASE_9C.md), how it works in [ACTION_RECOGNITION.md](ACTION_RECOGNITION.md), and how to
-demonstrate it in [ACTION_DEMO_GUIDE.md](ACTION_DEMO_GUIDE.md).
+demonstrate it in [ACTION_DEMO_GUIDE.md](ACTION_DEMO_GUIDE.md). When the bottle itself isn't found, it goes
+by how somebody moves and what the pictures of them look like: [PHASE_9D.md](PHASE_9D.md) has what that
+gained and what it costs, [MULTIMODAL_ACTION_RECOGNITION.md](MULTIMODAL_ACTION_RECOGNITION.md) how the
+evidence is put together, and [ACTIVITY_MODEL_GUIDE.md](ACTIVITY_MODEL_GUIDE.md) how to teach it activities
+of your own.
 It is a working prototype, not yet accurate enough to depend on.
 
 ## How it works
@@ -159,6 +163,9 @@ snap, or one that `cvdoctor --fetch-gles` unpacks without sudo on Debian and Ubu
 5. **Clips:** replay some and check that the drawn lines follow your body.
 6. **Train:** press the button. It needs at least 5 usable clips of each.
 7. **Live:** start combing. It needs a couple of seconds of movement before it answers.
+8. **Monitor** can recognise it too, across a room and beside everything else: on the Train page, press
+   **Use in Monitor** under *Activities on the Monitor page*
+   ([ACTIVITY_MODEL_GUIDE.md](ACTIVITY_MODEL_GUIDE.md)).
 
 To see names and styles as well, record a second person doing the same activity (at least 5 usable
 clips each), choose **Enrol face** for both on the People page, and train again.
@@ -174,10 +181,12 @@ and shows their posture and for how long, whether the room is occupied, a timeli
 totals for each person. People with an enrolled face are named, and named again when they come back;
 you can name anyone else, or correct a name, from their card. Bottles, cups, phones and furniture get a
 number too, and it says who reaches for, picks up, holds, appears to drink from or puts down which, with
-the reasons under **Why**. **Who is present** shows who is here
+the reasons under **Why**. It also says when somebody is possibly drinking, eating or combing their hair
+though nothing is seen in their hand; **How activities are recognised** shows what that rests on, and
+switches each way of recognising on or off. **Who is present** shows who is here
 and who came and went; **History** on the People page shows what is remembered of someone. It can watch a video file instead of the camera; what it sees in
 a video is kept apart from the household's history. The first start downloads the detector
-(20 MB), the pose model (9 MB) and the hand model (8 MB).
+(20 MB), the video model (15 MB), the pose model (9 MB) and the hand model (8 MB).
 
 ### If something goes wrong
 
@@ -257,7 +266,8 @@ The bundle holds names and face measurements: treat it as personal data.
   in use until you train a new one or roll back.
 - Nothing is sent anywhere while it runs. MediaPipe, which reads body poses, reports its use to Google
   by default; that is blocked (see [PHASE_9A_4.md](PHASE_9A_4.md#privacy-and-data-integrity)).
-- Live camera frames are never saved, on Live or on Monitor. Monitor keeps a history of times,
+- Live camera frames are never saved, on Live or on Monitor. A few small pictures of a person with a raised
+  hand wait in memory, for a second or so, until the video model has looked at them. Monitor keeps a history of times,
   postures and actions (who sat when, who drank from a cup, when the room was empty), never pictures,
   faces or body points. It names
   only people enrolled with consent, or whom you name. Unknown visitors stay anonymous and their

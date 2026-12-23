@@ -296,9 +296,31 @@ reasons. What was shown is in [PHASE_9C.md](PHASE_9C.md), how it works in
 - [ ] Picking up, carrying and putting down shown clearly on real video
 - [ ] A detector taught the household's bottles, cups and phones: not finding them is the main limit
 - [ ] 10 frames a second with two people (9 to 9.7 now, 5 to 5.6 on battery)
-- [ ] Combing, brushing teeth and own activities on the Monitor page, once there is a model for them
+- [x] Combing and own activities on the Monitor page (Phase 9D). Brushing teeth has to be taught
 
 *Done when the demonstration in ACTION_DEMO_GUIDE.md works in a real room, from walking in to leaving.*
+
+### Phase 9D: What people do when the thing isn't seen
+Drinking, eating and combing told from movement and pictures when no bottle or brush is found, and activities
+taught at home, on the Monitor page. What was gained is in [PHASE_9D.md](PHASE_9D.md), how it works in
+[MULTIMODAL_ACTION_RECOGNITION.md](MULTIMODAL_ACTION_RECOGNITION.md), and how to teach it in
+[ACTIVITY_MODEL_GUIDE.md](ACTIVITY_MODEL_GUIDE.md).
+
+- [x] The last 0.5 to 8 seconds of each person's movement in numbers, and a random forest that reads them
+- [x] A pretrained video model (MoViNet-A0-Stream) on one person at a time, beside the frames, while a hand is up
+- [x] The detector's second, closer look at busy hands: measured, then made larger and limited to what it gets right
+- [x] Evidence counted for and against: strong, possible, uncertain, or nothing said
+- [x] Drinking recognised in 12 of 32 development scenes against 4 for Phase 9C, and in 49 of 120 against 11
+- [x] The activity, its object, for how long, how well supported and what came before, on each person's card
+- [x] Each way of recognising switched on and off, and what each makes of somebody, on the Monitor page
+- [x] Own activities: recorded, the right part chosen, taught, checked, switched on, off, and back
+- [ ] Record drinking, eating and phones at home, with a real camera, and measure on that
+- [ ] An activity taught by the people who live there; brushing teeth first
+- [ ] Eating: most of it is still missed, and some is taken for drinking
+- [ ] A phone at the ear is only *a hand at the ear* when the phone isn't found
+
+*Done when, in a real room, somebody who drinks from a bottle the detector misses is more often than not said to
+be possibly drinking, and an activity recorded one day is recognised the next.*
 
 ## Recording rules
 
