@@ -5,7 +5,12 @@ holds, carries, appears to drink from and puts down what, and why it thinks so. 
 rules. What was tested and how well it went is in [PHASE_9C.md](PHASE_9C.md); how to try it is in
 [ACTION_DEMO_GUIDE.md](ACTION_DEMO_GUIDE.md).
 
-There is no trained action model. Each action is a short list of **signs**, worked out from boxes,
+**These rules are one of three ways the page now recognises what people do.** They need the thing to be
+found. Phase 9D added two that don't, movement and pictures, and
+[MULTIMODAL_ACTION_RECOGNITION.md](MULTIMODAL_ACTION_RECOGNITION.md) says how they work and how all three
+are put together. With only *Things and hands* switched on, everything here is as it was in Phase 9C.
+
+There is no trained model in the rules. Each action is a short list of **signs**, worked out from boxes,
 body points and times. A sign is seen, not seen, or impossible to tell in this view, and the page
 shows which. That makes every answer explainable, and it needs no recordings to start.
 
@@ -172,12 +177,12 @@ action counts its signs, such as *4 of 5 signs seen*, and has one of three words
 
 | Word | Means |
 |---|---|
-| Clear | At least three signs seen, and none missing |
-| Partly seen | More signs seen than missing |
-| Uncertain | It rests on something nobody saw. The wording changes to *may be* or *may have* |
+| Strongly supported | At least three signs seen, and none missing. *Appears to be …* |
+| Possible | More signs seen than missing. *Possibly …* |
+| Uncertain | It rests on something nobody saw. *May be …* or *may have …* |
 
-Signs that couldn't be checked are listed but count neither way. **Clear doesn't mean right**: it says
-how much of the action was in view.
+Signs that couldn't be checked are listed but count neither way. **Strongly supported doesn't mean right**:
+it says how much of the action was in view. What the pictures show can move it one step up or down.
 
 The figures under **Confidence and diagnostics** are the detector's percentage for its box, and a score
 from 0 to 1 for how well a thing is being followed. They say nothing about the action.
@@ -185,8 +190,8 @@ from 0 to 1 for how well a thing is being followed. They say nothing about the a
 ## What is kept
 
 Actions and events, not frames. The table `monitor_actions` has one row for each stretch of an action:
-who, what, with which thing and hand, from when to when, how sure, its signs, and that it came from
-`rules`. Single moments, such as reaching and picking up, are events in the timeline.
+who, what, with which thing and hand, from when to when, how sure, its signs, and what it came from:
+`rules` for these. Single moments, such as reaching and picking up, are events in the timeline.
 
 - An action belongs to a **segment**, one stretch of one person. So naming or correcting that person
   later names what they did, and a name can't move to someone else's actions.
@@ -204,11 +209,12 @@ someone can be Rahul, sitting, holding a bottle and drinking, all at once.
 ## What it can't do
 
 - **Things the detector doesn't find aren't there.** In a hand, bottles and cups are found less often:
-  they are half hidden, and small. If one is never found on its way up, drinking from it is missed.
+  they are half hidden, and small. If one is never found on its way up, these rules miss the drink. That is
+  what the [other two ways](MULTIMODAL_ACTION_RECOGNITION.md) are for.
 - **Something lying in front of or behind something else** looks as if it touches it. The picture is flat.
 - **Food, cutlery, pens, combs, toothbrushes and clothes** aren't among the things it follows.
-- **Combing, brushing teeth and your own activities** are not recognised here. They need a model
-  trained on your recordings, which the **Live** page uses, for one person close to the camera.
+- **Combing, eating and your own activities** are not recognised by rules. The page has
+  [other ways](MULTIMODAL_ACTION_RECOGNITION.md#what-each-activity-rests-on) for those.
 - **Which surface** something was put on isn't said.
 - **A handover** is told as one person letting go and the other holding, and only if both hands are seen.
 - **Two hands under each other, or hands crossing over one thing,** end as *uncertain*.
