@@ -59,7 +59,9 @@ the room already estimates the camera's movement, and it is taken out.
 ## Following things
 
 Bottles, cups, glasses, phones, laptops, books, backpacks, remote controls, chairs, sofas, tables and
-beds get a number that means something only within one session: *Bottle #01*, *Cup #02*.
+beds get a number that means something only within one session: *Bottle #01*, *Cup #02*. Since Phase 9D.1 so
+do mice, keyboards, clocks, bags and cutlery, but nothing is told of what people do with those. When something
+is believed to be there, and what it is called, is described in [OBJECT_RECOGNITION.md](OBJECT_RECOGNITION.md).
 
 A new box is matched to a thing by where it is, how big it is, what kind it is and its colours,
 together. Three things differ from following people:

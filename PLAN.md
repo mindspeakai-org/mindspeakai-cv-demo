@@ -322,6 +322,25 @@ taught at home, on the Monitor page. What was gained is in [PHASE_9D.md](PHASE_9
 *Done when, in a real room, somebody who drinks from a bottle the detector misses is more often than not said to
 be possibly drinking, and an activity recorded one day is recognised the next.*
 
+### Phase 9D.1: Recognising objects
+A mouse, a keyboard, a clock and a bag held up to the camera, and not only a phone; and a page that shows why
+something was or wasn't recognised. What was gained is in [PHASE_9D_1.md](PHASE_9D_1.md), how it works in
+[OBJECT_RECOGNITION.md](OBJECT_RECOGNITION.md), and how to use the page in
+[OBJECT_INSPECTOR_GUIDE.md](OBJECT_INSPECTOR_GUIDE.md).
+
+- [x] One list of kinds, 22 of them followed, each with its own limit; people's limits as they were
+- [x] What the detector only suspects is looked at from nearer, and shown once it is believed
+- [x] Names that follow from all recent evidence, can be corrected, and are left open when in doubt
+- [x] Object Inspector: candidates and reasons, crops, speed, ways compared, a guided test, judgements with export
+- [x] The camera's picture chosen, and what is asked, given and sent shown
+- [x] D-FINE-N and D-FINE-S compared on the same photos and clips
+- [ ] The six objects with a real camera: the guided test
+- [ ] A mouse under a hand, and bags: both are still weak
+- [ ] The detector taught this household's things, if the test shows that it is needed
+
+*Done when, in the guided test, each of the six objects held up to the camera is shown and kept, or is said to be
+unknown if it is a pouch, and nothing is shown with empty hands or at the window.*
+
 ## Recording rules
 
 - 25 reps per person per activity over **2-3 sessions**, with different clothes, lighting and angles.

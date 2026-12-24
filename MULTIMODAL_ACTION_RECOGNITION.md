@@ -57,8 +57,9 @@ recognised**, and with only the first on the program does what it did in Phase 9
 | `closer.py` | A second look for small things round a hand |
 | `fusion.py` | What the evidence comes to |
 | `interactions.py` | When each is asked, every action, and its signs |
-| `custom.py` | Activities taught at home |
+| `custom.py` | Activities taught at home: a layer of the home's own over the video model's answers |
 | `data/video_head.json`, `data/movement_model.json` | What was learned from labelled clips |
+| `data/activity_library.npz` | Film clips of other activities, as numbers, that taught activities are told from |
 
 ## When each is used
 
@@ -68,7 +69,7 @@ when there is something to see:
 | | When | How often |
 |---|---|---|
 | Movement | A person's body points are fresh | Twice a second for each person |
-| Pictures | A hand is up near the head, and for 2 seconds after. Or a hand is out of view: then for 4 seconds in every 10, one person at a time | Five pictures a second for each of at most 2 people |
+| Pictures | A hand is up near the head, and for 2 seconds after. Or a hand is out of view: then for 4 seconds in every 10, one person at a time. While an activity taught at home is switched on: whoever is in view, hands up or not, in turns of 4 seconds if there are more than 2. A look lasts 6.4 seconds, then begins anew with the last three pictures: what the model makes of a longer one drifts | Five pictures a second for each of at most 2 people |
 | A closer look | A hand is up or has just moved by itself, and nothing is seen in it | One hand at a time. Again at once while it shows something that isn't followed yet. Otherwise after 0.6 seconds, and each time twice as long, up to 4 seconds |
 | Fingers | A hand is near something, as before | About three looks a second for everyone together |
 
@@ -132,6 +133,9 @@ drown it. So when a hand comes up again, and what was seen until then pointed to
 begins afresh with the last three pictures.
 
 ## A closer look for small things
+
+*Phase 9D.1 changed this: other sizes, both hands in one, and looks at whatever is unsure. How it works now is in
+[OBJECT_RECOGNITION.md](OBJECT_RECOGNITION.md#the-closer-look). What follows is Phase 9D's.*
 
 The detector sees the whole picture shrunk to 512 pixels, and in that a bottle across the room is a dozen
 pixels high. So for a busy hand with nothing seen in it, the square round the hand is cut out of the frame at
@@ -241,10 +245,10 @@ model's own, and one can't be compared with another.
 | Eating | | ✓ | ✓ | Possible |
 | Combing or brushing hair | | ✓ | ✓ | Possible |
 | A hand at the mouth | | ✓ | ✓ | Possible |
-| Hand to the mouth again and again; hand at the ear; hand moving about the head; waving; touched their face | | ✓ (rules) | | Possible |
+| Hand to the mouth again and again; hand at the ear; hand on the head; hand moving about the head; waving; touched their face | | ✓ (rules) | | Possible |
 | Reaching, picking up, holding, carrying, putting down | ✓ | | | Not told |
 | Using a phone, phone near the ear, looking at a book, using a laptop | ✓ | | | Not told |
-| Your own activities | | ✓ (taught) | | Possible |
+| Your own activities | | | ✓ (taught) | Possible |
 
 **Not claimed:** brushing teeth, smoking, reading or phoning from pictures alone. See
 [what no model was taught](ACTIVITY_MODEL_GUIDE.md#what-no-model-was-taught).

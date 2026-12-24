@@ -18,20 +18,38 @@ How the answers are put together is in
 
 This runs on your computer, without a graphics card. Allow an hour, most of it for recording.
 
-**Expect to try more than once.** Every step has been tried with real clips, but they were found, not
-recorded for this, and what it learned from them didn't pass its checks:
+**Expect to try more than once, and record more rather than less.** Nothing in the program is written
+for one activity or another: a new one is learned from your clips alone, by a small layer over what the
+video model sees in them. How well that works was measured on film clips, each of fourteen activities
+in turn as the new one, looked for in films it had never seen
+(`pipeline/evaluation/taught_actions.py`):
 
-| Taught with | Recognised | Other clips taken for it |
-|---|---|---|
-| 8 short clips of two people reading | 0 of 8 | 0 of 16 |
-| 31 film clips of people brushing their hair, each somebody else | 4 of 31 | 2 of 58 |
+| Taught with | Recognised, in a clip | Recognised, as Monitor tells it | Clips of other activities taken for it | Told while something else went on |
+|---|---|---|---|---|
+| 8 clips | 38% | 33% | 1% | About once in 8 minutes |
+| 16 clips | 58% | 51% | 3% | About once in 3 minutes |
 
-So neither can be switched on without a second, deliberate yes. A few clips of strangers are too little: it
-learns best from the same few people, doing it in their own way, many times. No household has recorded
-an activity yet, so how well that works isn't known.
+More clips find it more often, and say it wrongly more often too. Monitoring goes on for hours, so the
+last column is the one to mind: recording what people were really doing when it was wrong, as a
+background activity, is what brings it down.
 
-Good activities are ones where the hands or arms move in their own way for **four seconds or more**. It
-sees how somebody moves and nothing else: not what they hold, not the room, not who they are.
+It differs a great deal by activity. From 8 clips, brushing hair and pouring were recognised in about
+four clips of five, chewing and clapping in two of three; waving, throwing and punching in about one of
+ten. Before this version it learned from how somebody moves instead, and recognised 4 of 31 film clips
+of hair brushing.
+
+Those are film scenes of strangers, each clip somebody else. It learns best from the same few people,
+doing it in their own way, many times. No household has recorded an activity yet, so how well that works
+isn't known.
+
+Good activities are ones that look like themselves for **four seconds or more**: what the arms do, and
+what is in the hands. It sees a square round the upper body, so what is held and a little of the room
+count too. Record where the Monitor's camera will be. It never learns who somebody is.
+
+**Other activities come with it.** A few clips from one home can't show everything else that people do,
+so each training also tells your activities from 350 film clips of fourteen others, kept as numbers
+(`activity_library.npz`). If some of those films show the very thing you teach, it notices, leaves them
+out, and says so under the version.
 
 | # | Page | Do this |
 |---|---|---|
@@ -41,21 +59,29 @@ sees how somebody moves and nothing else: not what they hold, not the room, not 
 | 4 | **Record** | Do the same for each background activity. They are what it is told apart from |
 | 5 | **Record** | Do 3 and 4 again **another time**, best on another day, in other clothes |
 | 6 | **Clips** | Play some. If one begins late or ends early, set **Which part shows the activity**: pause where it starts and press **Here**, the same where it ends, then **Use this part**. Press **Don't use this clip** for a bad one |
-| 7 | **Train** | Once no clip says *Checking*, press **Train the model**. It takes some seconds. A clip is ready after about twice its length |
-| 8 | **Train** | Read what is under **Activities on the Monitor page**: how many clips it recognised, and how often everyday movement was taken for the activity |
+| 7 | **Train** | Once no clip says *Checking*, press **Train the model**. It watches every clip again, which takes about a second for each. A clip is ready after about twice its length |
+| 8 | **Train** | Read what is under **Activities on the Monitor page**: how many clips it recognised, and how often everyday movement, and other activities from films, were taken for the activity |
 | 9 | **Train** | Press **Use in Monitor** |
 | 10 | **Monitor** | Do the activity before the camera. After three to four seconds the card says *Possibly doing "Watering plants"* |
 
 The clip must show one person. With somebody else in view for more than a tenth of it, it is refused, so
 that nobody's movement is learned as somebody else's. Whose clip it is, is chosen when it is recorded.
 
-Training needs at least 5 usable clips of one activity, and 5 of something else. The same clips and
-the same button also teach the **Live** page, which looks at one person close to the camera, and
-replaces what it knew. For Monitor, each training makes a new **version**, and nothing changes there
+Training needs at least 5 usable clips of one activity. The Live page, which the same clips and the
+same button also teach, needs 5 of something else as well; it looks at one person close to the camera,
+and replaces what it knew. For Monitor, each training makes a new **version**, and nothing changes there
 until you switch one on.
 
-It is always said as *possibly*. It rests on one kind of evidence, the movement, and nobody
-has measured how often that is right in your home.
+It is always said as *possibly*. It rests on one kind of evidence, the pictures, and nobody
+has measured how often that is right in your home. While a version is switched on, the video model
+watches whoever is in view, hands up or not: two people at once, and more in turn, so with three or more
+an activity may come and go. It needs the person's shoulders in view: somebody seen from behind, or
+only as a head, isn't watched.
+
+It looks at somebody for 6.4 seconds at a time and then begins anew, in a clip as in front of the
+camera. What it makes of a longer look drifts: on the same film clips of other activities, it was taken
+for the taught one in 1 to 4% of the moments after the eighth second when it began anew, and in 7 to
+20% when it didn't.
 
 ## What the checks mean
 
@@ -64,8 +90,8 @@ Before it learns from all the clips, it is tested on clips it was kept from seei
 | Check | Passes when |
 |---|---|
 | Recognised | At least 60% of the clips of **each** activity were |
-| Everyday movement | There were at least 5 background clips to test with |
-| False alarms | At most 5% of those were taken for an activity |
+| Everyday movement | There were at least 5 background clips from your home to test with. The films don't count: they aren't of your rooms |
+| False alarms | At most 5% of those were taken for an activity, and at most 5% of the film clips of other activities |
 | Another day | It could be tested on a sitting it hadn't learned from. That needs two of each |
 
 One that fails says why, and has the button **Use anyway** instead, which asks again. It is there for trying
@@ -97,20 +123,22 @@ curl -X DELETE http://127.0.0.1:8000/activity-models/VERSION
 ```
 
 To see it by itself, open **How activities are recognised** on the Monitor page and switch the other ways
-off. It needs **Movement**.
+off. It needs **Video model**.
 
 ## What is kept, and deleting it
 
 - The clips and their body points stay in `backend/data/`, as before. The versions are beside them, in
   `backend/data/activity_models/`. Git ignores both, and nothing is sent anywhere.
-- A version holds numbers worked out from how the people in the clips moved, so it is personal
-  data. **Deleting a person deletes every version that learned from them.**
+- A version holds numbers worked out from pictures of the people in the clips, so it is personal
+  data. **Deleting a person deletes every version that learned from them.** The pictures themselves are
+  looked at during training and never kept.
 - **Deleting a clip** marks the versions that learned from it. One that is on stays on until you train
   again, but it can't be switched on again without being asked twice, and going back skips it.
 - A name such as *Watering plants* is shown on the page and kept in the history, which is
   deleted as all of it is. It isn't in the report that can be sent for help.
 - It never says who somebody is. Names come from faces, or from you, and from nothing else.
-- Never copy a version from somebody else's computer into that folder: opening one can run code.
+- A version is a file of plain numbers (`model.json`). One taught before this version of the program
+  learned from movement, and asks to be taught again.
 
 ## The models that come with it
 
@@ -119,6 +147,7 @@ off. It needs **Movement**.
 | **MoViNet-A0-Stream** | What a few seconds of pictures look like, in 600 classes | 15 MB | Apache-2.0 | Downloaded |
 | **Its head** (`video_head.json`) | Turns the 600 answers into drinking, eating, combing hair and others | 0.1 MB | Taught here, from HMDB51 (CC BY 4.0) | In the pipeline |
 | **Movement forest** (`movement_model.json`) | Hand to the mouth, combing hair, waving, from body points | 0.4 MB | Taught here, from HMDB51 (CC BY 4.0) | In the pipeline |
+| **Other activities** (`activity_library.npz`) | What activities taught at home are told from: the video model's answers to 350 film clips of fourteen activities. Numbers, no pictures | 1.5 MB | Made here, from HMDB51 (CC BY 4.0) | In the pipeline |
 
 The first is fetched with the others by `./start.sh`, or by itself:
 
@@ -189,8 +218,17 @@ uv run python evaluation/actions_compare.py table $CACHE/result.json
 That is Phase 9C's 64 scenes. With `--all` it is every development scene, which takes some two hours. `--part 0
 --of 6` and so on splits it over several processes, each of which needs 700 MB of memory.
 
-If you change which numbers describe a movement (`LEARNED` in `movement.py`), raise `FEATURES` in
-`custom.py`, so that older versions of taught activities ask to be taught again instead of guessing.
+The film clips that activities taught at home are told from are made from the same cache, and how well
+teaching then works is measured on films neither a model nor its library saw:
+
+```sh
+uv run python evaluation/action_learning.py library $CACHE
+uv run python evaluation/taught_actions.py $CACHE --out $CACHE/taught.json
+```
+
+If you change what a taught activity learns from (the video model, how its pictures are cut, or
+`video_actions.squash`), raise `FEATURES` in `custom.py`, so that older versions of taught activities ask
+to be taught again instead of guessing.
 
 **What was tried for movement.** A random forest and extremely randomised trees did equally well on the same
 clips and splits, so the one the program already had a reader for was kept. From body points alone,

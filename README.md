@@ -35,7 +35,9 @@ demonstrate it in [ACTION_DEMO_GUIDE.md](ACTION_DEMO_GUIDE.md). When the bottle 
 by how somebody moves and what the pictures of them look like: [PHASE_9D.md](PHASE_9D.md) has what that
 gained and what it costs, [MULTIMODAL_ACTION_RECOGNITION.md](MULTIMODAL_ACTION_RECOGNITION.md) how the
 evidence is put together, and [ACTIVITY_MODEL_GUIDE.md](ACTIVITY_MODEL_GUIDE.md) how to teach it activities
-of your own.
+of your own. Which objects it recognises, how, and what was measured is in
+[PHASE_9D_1.md](PHASE_9D_1.md) and [OBJECT_RECOGNITION.md](OBJECT_RECOGNITION.md). To try it with objects of
+your own, open the **Object Inspector** page: [OBJECT_INSPECTOR_GUIDE.md](OBJECT_INSPECTOR_GUIDE.md).
 It is a working prototype, not yet accurate enough to depend on.
 
 ## How it works

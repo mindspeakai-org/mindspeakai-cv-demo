@@ -397,7 +397,7 @@ All owner only. Contributors are refused (403), as `tests/test_hosted.py` checks
 | `DELETE /monitor/history` | Delete all but the live one |
 | `PUT /monitor/segments/{id}/person` | Assign, correct or clear who a segment was (404, 409) |
 | `GET /monitor/presence` | Who has been here in the session being watched, whether they still are, and the latest arrivals and departures. `null` when nothing is watched |
-| `GET /people/{id}/memory?source=` | What is remembered of someone, from `camera` or `video`: first and last seen, visits, seconds in each posture, sessions |
+| `GET /people/{id}/memory?source=` | What is remembered of someone, from `camera` or `video`: first and last seen, visits, seconds in each posture, what they did (how often, for how long, with which hand), sessions |
 | `GET /monitor/summary?date=&tz=` | One local day: each person's (and unidentified people's) seconds in each posture, observed time, and the room's time in each state, coverage and gaps |
 | `GET`, `PUT`, `DELETE /monitor/doorway` | The experimental doorway, per camera |
 
